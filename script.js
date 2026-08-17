@@ -94,13 +94,6 @@
     }
     setText("footerPhone", DISPLAY_PHONE);
     setText("footerNote", (Z.CONTACT || {}).footerNote);
-
-    var family = el("footerFamily");
-    if (family && Z.SISTER_BRAND && Z.SISTER_BRAND.name) {
-      family.innerHTML = "Pjesë e familjes Zone — " +
-        '<a href="' + esc(Z.SISTER_BRAND.url) + '" target="_blank" rel="noopener">' +
-        esc(Z.SISTER_BRAND.name) + "</a>";
-    }
   }
 
   /* ---------------------------------------------------------------
