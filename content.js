@@ -19,12 +19,6 @@ const COVERAGE      = "Gjithë Kosova";
 const HOURS         = "E hënë – e shtunë, 08:00 – 18:00";
 const BASE_CITY     = "Prishtinë";
 
-/* Marka motër — hiqeni linkun nëse nuk ju duhet. */
-const SISTER_BRAND = {
-  name: "Zone Real Estate",
-  url: "https://zonerealestate.net"
-};
-
 /* --- Tekstet e ndërfaqes -------------------------------------------- */
 const TEXT = {
   brandTop:   "ZONE GROUP",
