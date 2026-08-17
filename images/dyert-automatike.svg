@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg2" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0%" stop-color="#1E2833"/>
+    <stop offset="100%" stop-color="#0C1117"/>
+  </linearGradient>
+  <radialGradient id="glow2" cx="50%" cy="34%" r="62%">
+    <stop offset="0%" stop-color="#1B3A4E" stop-opacity="0.9"/>
+    <stop offset="52%" stop-color="#6F9FBC" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#0C1117" stop-opacity="0"/>
+  </radialGradient>
+  <!-- userSpaceOnUse, not the default objectBoundingBox: a perfectly
+       vertical or horizontal <line> has a zero-area box, and an
+       objectBoundingBox gradient on one resolves to nothing at all. -->
+  <linearGradient id="line2" gradientUnits="userSpaceOnUse"
+                  x1="90" y1="600" x2="740" y2="40">
+    <stop offset="0%" stop-color="#4A7591"/>
+    <stop offset="38%" stop-color="#6F9FBC"/>
+    <stop offset="72%" stop-color="#8FB6CE"/>
+    <stop offset="100%" stop-color="#BCD4E3"/>
+  </linearGradient>
+  <linearGradient id="shaftlight2" gradientUnits="userSpaceOnUse"
+                  x1="0" y1="600" x2="0" y2="0">
+    <stop offset="0%" stop-color="#BCD4E3" stop-opacity="0"/>
+    <stop offset="55%" stop-color="#BCD4E3" stop-opacity="0.13"/>
+    <stop offset="100%" stop-color="#BCD4E3" stop-opacity="0.02"/>
+  </linearGradient>
+  <filter id="bloom2" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <filter id="haze2" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="46"/>
+  </filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg2)"/>
+<rect width="800" height="600" fill="url(#glow2)"/>
+<line x1="0" y1="60" x2="800" y2="60" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="120" x2="800" y2="120" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="180" x2="800" y2="180" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="240" x2="800" y2="240" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="300" x2="800" y2="300" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="360" x2="800" y2="360" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="420" x2="800" y2="420" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="480" x2="800" y2="480" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="540" x2="800" y2="540" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<g filter="url(#haze2)" opacity="0.5"><rect x="240" y="-40" width="320" height="680" fill="url(#shaftlight2)"/></g>
+
+<!-- bloom pass: the same linework, blurred, so edges catch light -->
+<g stroke="url(#line2)" fill="none" stroke-width="7" stroke-linejoin="round"
+   stroke-linecap="round" filter="url(#bloom2)" opacity="0.42">
+<rect x="176" y="96" width="448" height="452" rx="4"/>
+<rect x="212" y="150" width="376" height="398"/>
+<line x1="400" y1="150" x2="400" y2="548"/>
+<line x1="300" y1="150" x2="300" y2="548"/>
+<line x1="500" y1="150" x2="500" y2="548"/>
+<path d="M212 548 L588 548"/>
+<path d="M176 548 L624 548"/>
+<rect x="330" y="106" width="140" height="34" rx="8"/>
+<path d="M362 130 L374 114 L386 130"/>
+<line x1="404" y1="130" x2="404" y2="114"/>
+<path d="M420 118 L436 118 L436 130 L420 130 L420 118"/>
+<rect x="646" y="268" width="42" height="86" rx="10"/>
+<path d="M660 296 L667 286 L674 296"/>
+<path d="M660 328 L667 338 L674 328"/>
+</g>
+
+<!-- drawn pass -->
+<g stroke="url(#line2)" fill="none" stroke-width="2.2" stroke-linejoin="round"
+   stroke-linecap="round">
+<rect x="176" y="96" width="448" height="452" rx="4"/>
+<rect x="212" y="150" width="376" height="398"/>
+<line x1="400" y1="150" x2="400" y2="548"/>
+<line x1="300" y1="150" x2="300" y2="548"/>
+<line x1="500" y1="150" x2="500" y2="548"/>
+<path d="M212 548 L588 548"/>
+<path d="M176 548 L624 548"/>
+<rect x="330" y="106" width="140" height="34" rx="8"/>
+<path d="M362 130 L374 114 L386 130"/>
+<line x1="404" y1="130" x2="404" y2="114"/>
+<path d="M420 118 L436 118 L436 130 L420 130 L420 118"/>
+<rect x="646" y="268" width="42" height="86" rx="10"/>
+<path d="M660 296 L667 286 L674 296"/>
+<path d="M660 328 L667 338 L674 328"/>
+</g>
+
+</svg>

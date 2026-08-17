@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zone Group Elevators — Instalim, mirëmbajtje dhe modernizim ashensorësh</title>
+<meta name="description" content="Zone Group Elevators instalon, mirëmban, modernizon dhe servison ashensorë për ndërtesa banimi, objekte komerciale dhe publike. Kërkoni ofertë ose planifikoni një servis.">
+<meta name="theme-color" content="#0C1117">
+<meta property="og:title" content="Zone Group Elevators — Instalim, mirëmbajtje dhe modernizim ashensorësh">
+<meta property="og:description" content="Instalim, mirëmbajtje, modernizim dhe servis profesional i ashensorëve për ndërtesa banimi, objekte komerciale dhe publike.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sq_AL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skiplink" href="#sherbimet">Kalo te përmbajtja</a>
+
+<!-- ============================================================
+     Ambient field. Fixed behind everything: soft columns of light
+     rising through the shaft on long, unequal cycles so the loop
+     never visibly repeats. The whole page moves in one direction —
+     UP. Nothing here drifts sideways.
+     ============================================================ -->
+<div class="field" aria-hidden="true">
+  <span class="field__shaft field__shaft--a"></span>
+  <span class="field__shaft field__shaft--b"></span>
+  <span class="field__shaft field__shaft--c"></span>
+  <span class="field__shaft field__shaft--d"></span>
+  <span class="field__grid"></span>
+  <span class="field__grain"></span>
+</div>
+
+<!-- Pointer wake: a cool steel glow trailing the cursor -->
+<div class="wake" id="wake" aria-hidden="true"></div>
+
+<!-- ============================================================
+     SIGNATURE: the shaft indicator. A working floor indicator —
+     the car tracks your scroll position, the readout names the
+     section you are on, and each landing is a jump link.
+     ============================================================ -->
+<nav class="shaft" id="shaft" aria-label="Navigim sipas seksioneve">
+  <span class="shaft__dir" id="shaftDir" aria-hidden="true">▲</span>
+  <div class="shaft__well">
+    <span class="shaft__rail" aria-hidden="true"></span>
+    <span class="shaft__car" id="shaftCar" aria-hidden="true">
+      <span class="shaft__car-line"></span>
+      <span class="shaft__car-line"></span>
+    </span>
+    <ol class="shaft__landings" id="shaftLandings"><!-- built by script.js --></ol>
+  </div>
+  <span class="shaft__readout" aria-hidden="true">
+    <span class="shaft__floor" id="shaftFloor">00</span>
+    <span class="shaft__name" id="shaftName">Ballina</span>
+  </span>
+</nav>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="wordmark" href="#ballina" aria-label="Zone Group Elevators — ballina">
+      <span class="wordmark__car" aria-hidden="true"></span>
+      <span class="wordmark__text">ZONE GROUP<span class="wordmark__sub">ELEVATORS</span></span>
+    </a>
+
+    <nav class="mainnav" id="mainnav" aria-label="Navigimi kryesor">
+      <!-- links built by script.js from NAV -->
+    </nav>
+
+    <div class="topbar__actions">
+      <a class="callbtn" href="tel:CALL_PHONE_DIGITS">
+        <span class="callbtn__ping" aria-hidden="true"></span>
+        <span class="callbtn__icon" aria-hidden="true">&#9742;</span>
+        <span class="callbtn__text">
+          <span class="callbtn__label">Telefono direkt</span>
+          <span class="callbtn__number" id="topbarPhone">—</span>
+        </span>
+      </a>
+      <button class="menubtn" id="menubtn" type="button"
+              aria-expanded="false" aria-controls="drawer" aria-label="Menyja">
+        <span class="menubtn__bar menubtn__bar--1" aria-hidden="true"></span>
+        <span class="menubtn__bar menubtn__bar--2" aria-hidden="true"></span>
+        <span class="menubtn__bar menubtn__bar--3" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu. Opens like a pair of landing doors. -->
+  <div class="drawer" id="drawer" hidden>
+    <nav class="drawer__nav" id="drawerNav" aria-label="Navigimi mobil"></nav>
+  </div>
+</header>
+
+<!-- ===============================================================
+     BALLINA
+     =============================================================== -->
+<section class="hero" id="ballina">
+  <div class="hero__inner">
+    <div class="hero__col">
+      <p class="hero__eyebrow rise" data-delay="0" id="heroEyebrow"></p>
+      <h1 class="hero__title rise" data-delay="1">
+        <span class="hero__line" id="heroLineOne"></span>
+        <span class="hero__line hero__line--polish" id="heroLineTwo"></span>
+      </h1>
+      <p class="hero__tagline rise" data-delay="2" id="heroTagline"></p>
+      <div class="hero__ctas rise" data-delay="3">
+        <a class="btn btn--solid" href="#oferta" id="heroCtaPrimary"></a>
+        <a class="btn btn--ghost" href="#sherbimet" id="heroCtaSecondary">
+          <span class="btn__sweep" aria-hidden="true"></span>
+          <span class="btn__label"></span>
+        </a>
+      </div>
+      <dl class="hero__facts rise" data-delay="4" id="heroFacts"></dl>
+    </div>
+
+    <!-- The car panel. Its doors are shut until the panel scrolls
+         into view, then they part once to reveal the cabin. -->
+    <figure class="carpanel rise" data-delay="2" id="carPanel">
+      <span class="carpanel__frame">
+        <img class="carpanel__photo" id="carPanelPhoto" alt="">
+        <span class="carpanel__leaf carpanel__leaf--l" aria-hidden="true"></span>
+        <span class="carpanel__leaf carpanel__leaf--r" aria-hidden="true"></span>
+        <span class="carpanel__sheen" aria-hidden="true"></span>
+      </span>
+      <figcaption class="carpanel__plate">
+        <span class="carpanel__label" id="carPanelLabel"></span>
+        <span class="carpanel__title" id="carPanelTitle"></span>
+        <span class="carpanel__note" id="carPanelNote"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="seam seam--hero" aria-hidden="true">
+    <svg class="seam__svg" viewBox="0 0 2880 120" preserveAspectRatio="none">
+      <path class="seam__back" d=""></path>
+      <path class="seam__front" d=""></path>
+    </svg>
+  </div>
+</section>
+
+<!-- ===============================================================
+     SHËRBIMET TONA
+     =============================================================== -->
+<section class="band band--intro" id="sherbimet">
+  <div class="shell">
+    <header class="bandhead rise">
+      <p class="eyebrow">Shërbimet tona</p>
+      <h2 class="bandhead__title">Katër fusha pune, një ekip i vetëm</h2>
+      <p class="bandhead__body">Instalim, modernizim, mirëmbajtje dhe konsulencë teknike — për objekte të reja dhe për sisteme që janë në punë prej vitesh.</p>
+    </header>
+  </div>
+</section>
+
+<div class="serviceszone">
+<div class="filterbar" id="filterbar">
+  <div class="filterbar__inner">
+    <div class="filterbar__buttons" role="group" aria-label="Filtro shërbimet" id="filterButtons"></div>
+    <span class="filterbar__count" id="filterCount"></span>
+  </div>
+</div>
+
+<main class="services shell" id="servicesGrid">
+  <!-- Kartelat gjenerohen nga script.js -->
+</main>
+</div>
+
+<!-- ===============================================================
+     ZGJIDHJE PËR ÇDO OBJEKT
+     =============================================================== -->
+<section class="band band--split" id="zgjidhjet">
+  <div class="shell split">
+    <div class="split__col">
+      <p class="eyebrow rise" id="solEyebrow"></p>
+      <h2 class="split__title rise" data-delay="1" id="solTitle"></h2>
+      <p class="split__body rise" data-delay="2" id="solBody"></p>
+      <dl class="spectable rise" data-delay="3" id="solFactors"></dl>
+    </div>
+    <div class="split__col split__col--media">
+      <figure class="plate rise" data-delay="2">
+        <img id="solImage" alt="">
+      </figure>
+      <div class="chips rise" data-delay="3">
+        <p class="chips__label" id="solBuildingsLabel"></p>
+        <ul class="chips__list" id="solBuildings"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================================================
+     INSTALIME TË REJA
+     =============================================================== -->
+<section class="band band--split band--reverse" id="instalime">
+  <div class="shell split">
+    <div class="split__col">
+      <p class="eyebrow rise" id="insEyebrow"></p>
+      <h2 class="split__title rise" data-delay="1" id="insTitle"></h2>
+      <p class="split__body rise" data-delay="2" id="insBody"></p>
+      <ol class="phases rise" data-delay="3" id="insPhases"></ol>
+      <p class="split__note rise" data-delay="4" id="insNote"></p>
+    </div>
+    <div class="split__col split__col--media">
+      <figure class="plate plate--tall rise" data-delay="2">
+        <img id="insImage" alt="">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================================================
+     MODERNIZIMI
+     =============================================================== -->
+<section class="band" id="modernizimi">
+  <div class="shell">
+    <div class="split split--wide">
+      <div class="split__col">
+        <p class="eyebrow rise" id="modEyebrow"></p>
+        <h2 class="split__title rise" data-delay="1" id="modTitle"></h2>
+        <p class="split__body rise" data-delay="2" id="modBody"></p>
+      </div>
+      <div class="split__col split__col--media">
+        <figure class="plate rise" data-delay="2">
+          <img id="modImage" alt="">
+        </figure>
+      </div>
+    </div>
+    <ul class="upgrades" id="modItems"></ul>
+  </div>
+</section>
+
+<!-- ===============================================================
+     MIRËMBAJTJE DHE SERVIS
+     =============================================================== -->
+<section class="band band--split" id="mirembajtja">
+  <div class="shell split">
+    <div class="split__col">
+      <p class="eyebrow rise" id="mntEyebrow"></p>
+      <h2 class="split__title rise" data-delay="1" id="mntTitle"></h2>
+      <p class="split__body rise" data-delay="2" id="mntBody"></p>
+      <div class="plans" id="mntPlans"></div>
+    </div>
+    <div class="split__col split__col--media">
+      <figure class="plate plate--tall rise" data-delay="2">
+        <img id="mntImage" alt="">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================================================
+     PSE ZONE ELEVATORS
+     =============================================================== -->
+<section class="band" id="pse-ne">
+  <div class="shell">
+    <header class="bandhead rise">
+      <p class="eyebrow" id="whyEyebrow"></p>
+      <h2 class="bandhead__title" id="whyTitle"></h2>
+    </header>
+    <ul class="reasons" id="whyItems"></ul>
+  </div>
+</section>
+
+<!-- ===============================================================
+     SI FUNKSIONON — brushed steel plate, the one light band on the
+     page. A process is the thing you read straight through, so it
+     gets the surface with the most contrast.
+     =============================================================== -->
+<section class="band band--plate" id="procesi">
+  <div class="shell">
+    <header class="bandhead rise">
+      <p class="eyebrow" id="procEyebrow"></p>
+      <h2 class="bandhead__title" id="procTitle"></h2>
+    </header>
+    <ol class="steps" id="procSteps"></ol>
+  </div>
+</section>
+
+<!-- ===============================================================
+     KËRKO OFERTË
+     =============================================================== -->
+<section class="band" id="oferta">
+  <div class="shell offer">
+    <div class="offer__col">
+      <p class="eyebrow rise" id="offEyebrow"></p>
+      <h2 class="split__title rise" data-delay="1" id="offTitle"></h2>
+      <p class="split__body rise" data-delay="2" id="offBody"></p>
+      <ul class="offer__list rise" data-delay="3">
+        <li>Instalime të reja</li>
+        <li>Modernizim</li>
+        <li>Mirëmbajtje</li>
+        <li>Servis dhe riparim</li>
+        <li>Konsultim teknik</li>
+      </ul>
+    </div>
+
+    <div class="offer__col">
+      <form class="form rise" data-delay="2" id="offerForm" novalidate>
+        <p class="form__error" id="formError" role="alert" hidden></p>
+        <div class="form__grid" id="formGrid"><!-- fields built by script.js --></div>
+        <button class="btn btn--solid btn--block" type="submit" id="formSubmit"></button>
+        <p class="form__note" id="formRequiredNote"></p>
+      </form>
+
+      <div class="sent rise" id="formSent" hidden>
+        <span class="sent__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M8 17 L14 23 L25 10"/></svg>
+        </span>
+        <h3 class="sent__title" id="sentTitle"></h3>
+        <p class="sent__note" id="sentNote"></p>
+        <div class="sent__actions">
+          <a class="btn btn--solid" id="sentEmail" href="#"></a>
+          <a class="btn btn--ghost" id="sentWhats" href="#" target="_blank" rel="noopener">
+            <span class="btn__sweep" aria-hidden="true"></span><span class="btn__label"></span>
+          </a>
+          <a class="btn btn--ghost" id="sentCall" href="#">
+            <span class="btn__sweep" aria-hidden="true"></span><span class="btn__label"></span>
+          </a>
+        </div>
+        <button class="sent__back" type="button" id="sentBack"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================================================
+     KONTAKTI
+     =============================================================== -->
+<section class="band" id="kontakti">
+  <div class="shell">
+    <header class="bandhead rise">
+      <p class="eyebrow" id="conEyebrow"></p>
+      <h2 class="bandhead__title" id="conTitle"></h2>
+      <p class="bandhead__body" id="conBody"></p>
+    </header>
+    <ul class="contacts" id="contactItems"></ul>
+  </div>
+</section>
+
+<div class="seam seam--footer" aria-hidden="true">
+  <svg class="seam__svg" viewBox="0 0 2880 120" preserveAspectRatio="none">
+    <path class="seam__back" d=""></path>
+    <path class="seam__front" d=""></path>
+  </svg>
+</div>
+
+<footer class="footer">
+  <div class="footer__inner shell rise">
+    <span class="wordmark wordmark--small">
+      <span class="wordmark__car" aria-hidden="true"></span>
+      <span class="wordmark__text">ZONE GROUP<span class="wordmark__sub">ELEVATORS</span></span>
+    </span>
+    <p class="footer__note" id="footerNote"></p>
+    <a class="footer__phone" href="tel:CALL_PHONE_DIGITS" id="footerPhone">—</a>
+    <p class="footer__family" id="footerFamily"></p>
+  </div>
+</footer>
+
+<!-- Paneli i detajeve — hapet si dyert e ashensorit -->
+<div class="detail" id="detail" hidden>
+  <div class="detail__backdrop" data-close></div>
+  <div class="detail__panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="detail__close" type="button" data-close aria-label="Mbyll">&times;</button>
+    <div class="detail__scroll" id="detailBody"></div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

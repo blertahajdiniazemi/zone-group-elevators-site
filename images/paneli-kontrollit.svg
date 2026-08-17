@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg5" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0%" stop-color="#1E2833"/>
+    <stop offset="100%" stop-color="#0C1117"/>
+  </linearGradient>
+  <radialGradient id="glow5" cx="50%" cy="34%" r="62%">
+    <stop offset="0%" stop-color="#1B3A4E" stop-opacity="0.9"/>
+    <stop offset="52%" stop-color="#6F9FBC" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#0C1117" stop-opacity="0"/>
+  </radialGradient>
+  <!-- userSpaceOnUse, not the default objectBoundingBox: a perfectly
+       vertical or horizontal <line> has a zero-area box, and an
+       objectBoundingBox gradient on one resolves to nothing at all. -->
+  <linearGradient id="line5" gradientUnits="userSpaceOnUse"
+                  x1="90" y1="600" x2="740" y2="40">
+    <stop offset="0%" stop-color="#4A7591"/>
+    <stop offset="38%" stop-color="#6F9FBC"/>
+    <stop offset="72%" stop-color="#8FB6CE"/>
+    <stop offset="100%" stop-color="#BCD4E3"/>
+  </linearGradient>
+  <linearGradient id="shaftlight5" gradientUnits="userSpaceOnUse"
+                  x1="0" y1="600" x2="0" y2="0">
+    <stop offset="0%" stop-color="#BCD4E3" stop-opacity="0"/>
+    <stop offset="55%" stop-color="#BCD4E3" stop-opacity="0.13"/>
+    <stop offset="100%" stop-color="#BCD4E3" stop-opacity="0.02"/>
+  </linearGradient>
+  <filter id="bloom5" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <filter id="haze5" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="46"/>
+  </filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg5)"/>
+<rect width="800" height="600" fill="url(#glow5)"/>
+<line x1="0" y1="60" x2="800" y2="60" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="120" x2="800" y2="120" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="180" x2="800" y2="180" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="240" x2="800" y2="240" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="300" x2="800" y2="300" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="360" x2="800" y2="360" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="420" x2="800" y2="420" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="480" x2="800" y2="480" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<line x1="0" y1="540" x2="800" y2="540" stroke="#BCD4E3" stroke-width="1" opacity="0.07"/>
+<g filter="url(#haze5)" opacity="0.55"><rect x="280" y="-40" width="240" height="680" fill="url(#shaftlight5)"/></g>
+
+<!-- bloom pass: the same linework, blurred, so edges catch light -->
+<g stroke="url(#line5)" fill="none" stroke-width="7" stroke-linejoin="round"
+   stroke-linecap="round" filter="url(#bloom5)" opacity="0.42">
+<rect x="268" y="70" width="264" height="470" rx="26"/>
+<rect x="296" y="100" width="208" height="410" rx="14"/>
+<rect x="322" y="128" width="156" height="62" rx="8"/>
+<path d="M366 174 L380 150 L394 174"/>
+<line x1="418" y1="174" x2="418" y2="150"/>
+<path d="M432 150 L448 150 L448 174 L432 174"/>
+<circle cx="352" cy="242" r="19"/><circle cx="448" cy="242" r="19"/>
+<circle cx="352" cy="300" r="19"/><circle cx="448" cy="300" r="19"/>
+<circle cx="352" cy="358" r="19"/><circle cx="448" cy="358" r="19"/>
+<circle cx="352" cy="430" r="19"/>
+<path d="M346 424 L340 430 L346 436"/><path d="M358 424 L364 430 L358 436"/>
+<circle cx="448" cy="430" r="19"/>
+<path d="M440 424 L446 430 L440 436"/><path d="M456 424 L450 430 L456 436"/>
+<circle cx="400" cy="486" r="16"/>
+<path d="M392 486 q8 -12 16 0"/>
+</g>
+
+<!-- drawn pass -->
+<g stroke="url(#line5)" fill="none" stroke-width="2.2" stroke-linejoin="round"
+   stroke-linecap="round">
+<rect x="268" y="70" width="264" height="470" rx="26"/>
+<rect x="296" y="100" width="208" height="410" rx="14"/>
+<rect x="322" y="128" width="156" height="62" rx="8"/>
+<path d="M366 174 L380 150 L394 174"/>
+<line x1="418" y1="174" x2="418" y2="150"/>
+<path d="M432 150 L448 150 L448 174 L432 174"/>
+<circle cx="352" cy="242" r="19"/><circle cx="448" cy="242" r="19"/>
+<circle cx="352" cy="300" r="19"/><circle cx="448" cy="300" r="19"/>
+<circle cx="352" cy="358" r="19"/><circle cx="448" cy="358" r="19"/>
+<circle cx="352" cy="430" r="19"/>
+<path d="M346 424 L340 430 L346 436"/><path d="M358 424 L364 430 L358 436"/>
+<circle cx="448" cy="430" r="19"/>
+<path d="M440 424 L446 430 L440 436"/><path d="M456 424 L450 430 L456 436"/>
+<circle cx="400" cy="486" r="16"/>
+<path d="M392 486 q8 -12 16 0"/>
+</g>
+
+</svg>
