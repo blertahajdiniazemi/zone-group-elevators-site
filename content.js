@@ -351,7 +351,7 @@ const OFFER = {
     "Instalim i ri", "Modernizim", "Mirëmbajtje", "Servis ose riparim", "Konsultim teknik"
   ],
   fields: {
-    name:    { label: "Emri dhe mbiemri *", placeholder: "p.sh. Arben Krasniqi" },
+    name:    { label: "Emri dhe mbiemri *", placeholder: "EMRI MBIEMRI" },
     phone:   { label: "Telefoni *",         placeholder: "p.sh. 049 123 456" },
     email:   { label: "Email",              placeholder: "emri@shembull.com" },
     object:  { label: "Lloji i objektit *", placeholder: "Zgjidhni llojin e objektit" },
