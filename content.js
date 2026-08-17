@@ -14,7 +14,7 @@
    -------------------------------------------------------------------- */
 const DISPLAY_PHONE = "+383 49 588 211";
 const CALL_PHONE    = "+38349588211";
-const EMAIL         = "info@zonegroupelevators.com";
+const EMAIL         = "info@zonegroup-ks.com";
 const COVERAGE      = "Gjithë Kosova";
 const HOURS         = "E hënë – e shtunë, 08:00 – 18:00";
 const BASE_CITY     = "Prishtinë";
