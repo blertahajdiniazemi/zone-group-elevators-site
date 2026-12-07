@@ -1733,8 +1733,10 @@ img { display: block; max-width: 100%; }
 
 .field-wrap select option { background: var(--surface); color: var(--text); }
 
+/* Form hints: muted but readable (5:1 on the field), same treatment
+   on every Zone Group form. */
 .field-wrap input::placeholder,
-.field-wrap textarea::placeholder { color: rgba(242, 245, 247, 0.36); }
+.field-wrap textarea::placeholder { color: #81858A; opacity: 1; }
 
 .field-wrap input:focus,
 .field-wrap select:focus,

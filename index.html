@@ -374,7 +374,9 @@
 </div>
 
 <script src="content.js"></script>
-<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE);</script>
+<!-- Form hints ("placeholder") are left in Albanian here and translated
+     on the page, where the placeholder dictionary applies. -->
+<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE, { skip: ["placeholder"] });</script>
 <script src="script.js"></script>
 <script src="motion.js"></script>
 <script src="zg/zg-nav.js" data-company="elevators"></script>
