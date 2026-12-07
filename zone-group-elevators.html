@@ -2174,6 +2174,1369 @@ a.contact__value:hover { color: var(--secondary); }
 
 </style>
 <script>document.documentElement.className += " js";</script>
+<style>
+/*! ==================================================================
+   ZONE GROUP · zg.css — shared styles  v1.0
+   ------------------------------------------------------------------
+   IDENTICAL in every ZONE GROUP repository. Styles the group bar,
+   the company panel, the group band under the footer and the SQ / EN
+   switch. Everything is prefixed zg- so nothing here can touch the
+   site's own design. Fonts and colours come from the site itself:
+     --font-mono / --mono   the site's technical font
+     --font-body / --body   the site's text font
+     --zg-accent            the company colour (set by zg-nav.js)
+   ================================================================== */
+
+.zgbar, .zg-menu, .zg-foot, .zg-lang, .zg-scrim {
+  --zg-steel: #C4BEB2;
+  --zg-ink: rgba(255, 255, 255, 0.90);
+  --zg-mid: rgba(255, 255, 255, 0.66);
+  --zg-dim: rgba(255, 255, 255, 0.50);
+  --zg-line: rgba(255, 255, 255, 0.10);
+  --zg-line-2: rgba(255, 255, 255, 0.18);
+  --zg-mono-f: var(--font-mono, var(--mono, "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
+  --zg-body-f: var(--font-body, var(--body, "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+  --zg-acc: var(--zg-accent, #C4BEB2);
+  /* line up with the site's own grid (--shell / --maxw, --gutter) */
+  --zg-wrap: var(--zg-max, var(--shell, var(--maxw, 1240px)));
+  --zg-gutter: var(--zg-pad, var(--gutter, 24px));
+  box-sizing: border-box;
+}
+.zgbar *, .zg-menu *, .zg-foot *, .zg-lang * { box-sizing: border-box; }
+
+.zg-vh {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ------------------------------------------------------------------
+   SQ / EN switch
+   ------------------------------------------------------------------ */
+.zg-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--zg-line-2);
+  border-radius: 999px;
+  font-family: var(--zg-mono-f);
+  line-height: 1;
+  flex: none;
+}
+.zg-lang__o {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--zg-mid);
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.zg-lang__o:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.zg-lang__o[aria-current="true"] {
+  color: #fff;
+  background: color-mix(in srgb, var(--zg-acc) 24%, transparent);
+  border-color: color-mix(in srgb, var(--zg-acc) 70%, transparent);
+}
+.zg-lang__o:focus-visible {
+  outline: 2px solid var(--zg-acc);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Group bar
+   ------------------------------------------------------------------ */
+.zgbar {
+  position: relative;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.42);
+  border-bottom: 1px solid var(--zg-line);
+  font-family: var(--zg-mono-f);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zg-mid);
+  -webkit-font-smoothing: antialiased;
+}
+.zgbar__in {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: var(--zg-wrap);
+  min-height: 40px;
+  margin: 0 auto;
+  padding: 0 var(--zg-gutter);
+}
+:where(.zgbar) :where(a, button) { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+
+.zgbar__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 4px 0 0;
+  color: var(--zg-steel);
+  text-decoration: none;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.zgbar__home .zg-back { width: 9px; height: 9px; opacity: .7; transition: transform .2s ease, opacity .2s ease; }
+.zgbar__home .zg-glyph { width: 14px; height: 14px; }
+.zgbar__nm b { font-weight: 500; color: #fff; letter-spacing: 0.16em; }
+.zgbar__home:hover { color: #fff; }
+.zgbar__home:hover .zg-back { transform: translateX(-3px); opacity: 1; }
+.zgbar__home:focus-visible, .zgbar__btn:focus-visible,
+.zg-menu a:focus-visible, .zg-menu button:focus-visible,
+.zg-foot a:focus-visible {
+  outline: 2px solid var(--zg-acc);
+  outline-offset: 2px;
+}
+
+.zgbar__sep {
+  width: 1px;
+  height: 14px;
+  margin: 0 8px;
+  background: var(--zg-line-2);
+  transform: skewX(-18deg);
+  flex: none;
+}
+
+.zgbar__cur {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--zg-ink);
+  white-space: nowrap;
+}
+.zgbar__cur i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--zg-acc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--zg-acc) 22%, transparent);
+}
+
+.zgbar__fill { flex: 1 1 auto; }
+
+.zgbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-right: 8px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--zg-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.zgbar__btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.zgbar.is-open .zgbar__btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--zg-line-2);
+  color: #fff;
+}
+.zgbar__n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--zg-line-2);
+  border-radius: 999px;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--zg-mid);
+}
+.zg-chev { width: 10px; height: 10px; transition: transform .2s ease; }
+.zgbar.is-open .zg-chev { transform: rotate(180deg); }
+.zgbar__sm { display: none; }
+
+/* ------------------------------------------------------------------
+   Company panel
+   ------------------------------------------------------------------ */
+.zg-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(9, 11, 14, 0.97);
+  border-bottom: 1px solid var(--zg-line);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.5);
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--zg-body-f);
+  color: var(--zg-mid);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .zg-menu { background: rgba(9, 11, 14, 0.9); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+}
+.zgbar.is-open .zg-menu { opacity: 1; transform: none; }
+.zg-menu[hidden] { display: none; }
+
+.zg-menu__in {
+  max-width: var(--zg-wrap);
+  margin: 0 auto;
+  padding: 22px var(--zg-gutter) 30px;
+}
+.zg-menu__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--zg-line);
+}
+.zg-menu__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--zg-mono-f);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zg-steel);
+}
+.zg-menu__title .zg-glyph { width: 16px; height: 16px; }
+.zg-menu__title b { color: #fff; font-weight: 500; }
+.zg-menu__title em {
+  font-style: normal;
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--zg-line-2);
+  color: var(--zg-dim);
+  letter-spacing: 0.1em;
+}
+.zg-menu__main {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--zg-line-2);
+  border-radius: 999px;
+  font-family: var(--zg-mono-f);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  white-space: nowrap;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.zg-menu__main:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--zg-steel); }
+.zg-arrow { transition: transform .2s ease; }
+.zg-menu__main:hover .zg-arrow, .zg-foot__main:hover .zg-arrow { transform: translateX(3px); }
+.zg-menu__x {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--zg-line-2);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.zg-menu__x svg { width: 14px; height: 14px; }
+
+.zg-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+.zg-menu__ct, .zg-foot__ct {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0 10px;
+  font-family: var(--zg-mono-f);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zg-steel);
+}
+.zg-menu__ct span { color: var(--zg-dim); }
+.zg-menu ul, .zg-foot ul { list-style: none; margin: 0; padding: 0; }
+.zg-menu li + li { margin-top: 2px; }
+
+.zg-co {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 11px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.zg-co:hover { background: rgba(255, 255, 255, 0.05); }
+.zg-co__dot {
+  width: 8px; height: 8px; margin-top: 6px; border-radius: 50%;
+  background: var(--zg-co);
+}
+.zg-co__txt { display: grid; gap: 2px; min-width: 0; }
+.zg-co__nm { font-size: 14.5px; font-weight: 500; line-height: 1.3; color: #fff; }
+.zg-co__fd { font-size: 12.5px; line-height: 1.35; color: var(--zg-dim); }
+.zg-co:hover .zg-co__fd { color: var(--zg-mid); }
+.zg-co.is-here {
+  background: color-mix(in srgb, var(--zg-co) 13%, transparent);
+  border-color: color-mix(in srgb, var(--zg-co) 46%, transparent);
+}
+.zg-co.is-here .zg-co__dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--zg-co) 30%, transparent); }
+.zg-co__here {
+  align-self: center;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--zg-co) 60%, transparent);
+  border-radius: 999px;
+  font-family: var(--zg-mono-f);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--zg-co) 55%, #fff);
+  white-space: nowrap;
+}
+
+.zg-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(3, 5, 8, 0.52);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.zg-scrim.is-on { opacity: 1; }
+html.zg-locked { overflow: hidden; }
+
+/* ------------------------------------------------------------------
+   Group band under the footer
+   ------------------------------------------------------------------ */
+.zg-foot {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.34);
+  border-top: 1px solid var(--zg-line);
+  font-family: var(--zg-body-f);
+  color: var(--zg-mid);
+  -webkit-font-smoothing: antialiased;
+}
+.zg-foot__in {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr);
+  gap: 34px 48px;
+  max-width: var(--zg-wrap);
+  margin: 0 auto;
+  padding: 46px var(--zg-gutter) 26px;
+}
+.zg-foot__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--zg-mono-f);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--zg-steel);
+  border-radius: 4px;
+}
+.zg-foot__home .zg-glyph { width: 18px; height: 18px; }
+.zg-foot__home b { color: #fff; font-weight: 500; }
+.zg-foot__part {
+  margin: 16px 0 4px;
+  font-family: var(--zg-mono-f);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zg-dim);
+}
+.zg-foot__line { margin: 0 0 16px; max-width: 30ch; font-size: 14px; line-height: 1.55; color: var(--zg-mid); }
+.zg-foot__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--zg-line-2);
+  border-radius: 999px;
+  font-family: var(--zg-mono-f);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.zg-foot__main:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--zg-steel); }
+
+.zg-foot__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+.zg-foot__ct { padding: 0; margin-bottom: 12px; }
+.zg-foot li + li { margin-top: 2px; }
+.zg-fco {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--zg-mid);
+  border-radius: 4px;
+  transition: color .16s ease;
+}
+.zg-fco i {
+  flex: none;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--zg-co);
+  transform: translateY(-1px);
+}
+.zg-fco:hover { color: #fff; }
+.zg-fco.is-here { color: #fff; }
+.zg-fco.is-here i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--zg-co) 32%, transparent); }
+.zg-fco.is-here span:first-of-type {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--zg-co) 70%, transparent);
+  text-underline-offset: 4px;
+}
+
+.zg-foot__base {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--zg-line);
+  font-family: var(--zg-mono-f);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zg-dim);
+}
+.zg-foot__lang { display: inline-flex; align-items: center; gap: 12px; }
+.zg-lang--foot .zg-lang__o { height: 28px; min-width: 36px; }
+
+/* ------------------------------------------------------------------
+   Smaller screens
+   ------------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .zg-menu__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
+  .zg-foot__in { grid-template-columns: 1fr; }
+  .zg-foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+}
+@media (max-width: 900px) {
+  .zgbar__cur, .zgbar__home + .zgbar__sep { display: none; }
+}
+@media (max-width: 720px) {
+  .zgbar__in { min-height: 44px; gap: 4px; }
+  .zgbar__lg { display: none; }
+  .zgbar__sm { display: inline; }
+  .zgbar__btn { margin-right: 4px; padding: 0 9px; min-height: 36px; }
+  .zg-lang--bar .zg-lang__o { height: 28px; min-width: 34px; }
+
+  /* the panel becomes a full-screen sheet */
+  .zg-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: #0A0C0F;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: translateY(12px);
+  }
+  .zg-menu__in { padding-top: 0; padding-bottom: 36px; }
+  .zg-menu__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--zg-gutter)) 18px;
+    padding: 14px var(--zg-gutter);
+    background: #0A0C0F;
+  }
+  .zg-menu__title em { display: none; }
+  .zg-menu__x { display: inline-grid; margin-left: auto; }
+  .zg-menu__main { order: 3; width: 100%; justify-content: center; margin-left: 0; }
+  .zg-menu__grid { grid-template-columns: 1fr; gap: 22px; }
+  .zg-co { padding: 11px 10px; }
+}
+@media (max-width: 560px) {
+  .zgbar, .zg-menu, .zg-foot { --zg-gutter: var(--zg-pad-sm, var(--gutter, 16px)); }
+}
+@media (max-width: 420px) {
+  .zgbar__n { display: none; }
+  .zg-foot__cols { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zgbar *, .zg-menu, .zg-scrim, .zg-foot *, .zg-lang__o { transition: none !important; }
+}
+@media print {
+  .zgbar, .zg-foot, .zg-scrim { display: none !important; }
+}
+
+</style>
+<link rel="alternate" hreflang="sq" href="https://elevators.zonegroup-ks.com/">
+<link rel="alternate" hreflang="en" href="https://elevators.zonegroup-ks.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://elevators.zonegroup-ks.com/">
+<!-- ZONE GROUP: language (SQ default / EN) — see zg/zg-i18n.js and i18n/en.js -->
+<script>
+/*! ==================================================================
+   ZONE GROUP · zg-i18n.js — shared language engine (SQ / EN)  v1.0
+   ------------------------------------------------------------------
+   This file is IDENTICAL in every ZONE GROUP repository. Do not edit
+   it for one site only; the wording of each site lives in that site's
+   own dictionary, i18n/en.js.
+
+   What it does
+   · Albanian (sq) is the default and is shown exactly as written in
+     the HTML and content files. Nothing is processed in Albanian.
+   · The visitor's choice is remembered in three places, so it
+     survives refreshes, new visits and moves between Zone Group sites:
+       1. the address:  ?lang=en   (wins over everything else)
+       2. a cookie on .zonegroup-ks.com, shared by every subdomain
+       3. localStorage, for this site only (fallback)
+   · Every link to another Zone Group website carries ?lang=xx, so the
+     language is preserved even where cookies are blocked.
+   · In English, the page is translated in the browser from the site's
+     dictionary (no external service): text, attributes, titles, meta
+     tags, structured data, images with text, and anything the page's
+     scripts add later.
+   · Changing the language reloads the page in the new language and
+     returns the visitor to the same scroll position.
+
+   Public API — window.ZGI18N
+     lang                 current language: "sq" | "en"
+     t(text)              Albanian text -> current language
+     add(pack)            register a dictionary (see i18n/en.js)
+     localizeData(obj, o) translate a content object in place (EN only)
+     set(lang)            switch language (persists, reloads)
+     link(url, lang)      add ?lang= to a Zone Group URL
+     switcher(opts)       build an SQ / EN switch element
+   ================================================================== */
+(function (w, d) {
+  "use strict";
+  if (w.ZGI18N) return;
+
+  var ROOT = "zonegroup-ks.com";       /* every Zone Group site lives here */
+  var LANGS = ["sq", "en"];
+  var DEF = "sq";
+  var KEY = "zg_lang";
+  var PARAM = "lang";
+  var YEAR = 31536000;
+
+  var loc = w.location;
+  var root = d.documentElement;
+
+  /* ---------------------------------------------------------------
+     1. Which language?
+     --------------------------------------------------------------- */
+  function valid(v) {
+    v = String(v || "").toLowerCase().slice(0, 2);
+    return LANGS.indexOf(v) > -1 ? v : null;
+  }
+  function readParam() {
+    var m = /[?&]lang=([a-zA-Z]{2})(?:[&#]|$)/.exec(loc.search);
+    return m ? valid(m[1]) : null;
+  }
+  function readCookie() {
+    var m = /(?:^|;\s*)zg_lang=([a-zA-Z]{2})/.exec(d.cookie || "");
+    return m ? valid(m[1]) : null;
+  }
+  function readStore() {
+    try { return valid(w.localStorage.getItem(KEY)); } catch (e) { return null; }
+  }
+  function isGroupHost(host) {
+    host = String(host || "").toLowerCase();
+    return host === ROOT || host.slice(-(ROOT.length + 1)) === "." + ROOT;
+  }
+  function persist(l) {
+    try { w.localStorage.setItem(KEY, l); } catch (e) { /* private mode */ }
+    var c = KEY + "=" + l + "; path=/; max-age=" + YEAR + "; SameSite=Lax";
+    if (isGroupHost(loc.hostname)) c += "; domain=" + ROOT;
+    if (loc.protocol === "https:") c += "; Secure";
+    try { d.cookie = c; } catch (e) { /* cookies disabled */ }
+  }
+
+  var pParam = readParam(), pCookie = readCookie(), pStore = readStore();
+  var lang = pParam || pCookie || pStore || DEF;
+  /* Keep cookie and storage in step once a choice exists. A visitor
+     who never chose stays cookie-free and sees Albanian. */
+  if (pParam || pCookie || pStore) {
+    if (pCookie !== lang || pStore !== lang) persist(lang);
+  }
+  var EN = lang !== DEF;
+
+  /* ---------------------------------------------------------------
+     2. Addresses
+     --------------------------------------------------------------- */
+  function setParam(href, l, keepDefault) {
+    var u;
+    try { u = new URL(href, loc.href); } catch (e) { return href; }
+    if (l === DEF && !keepDefault) u.searchParams.delete(PARAM);
+    else u.searchParams.set(PARAM, l);
+    var s = u.toString();
+    /* URL() leaves a bare "?" behind when the last parameter goes */
+    return s.replace(/\?(#|$)/, "$1");
+  }
+  function pageUrl(l) { return setParam(loc.href, l, false); }
+
+  /* The address always says which language is on screen:
+     English -> ?lang=en, Albanian -> clean address (canonical). */
+  try {
+    var want = pageUrl(lang);
+    if (want !== loc.href && w.history && w.history.replaceState) {
+      w.history.replaceState(w.history.state, "", want);
+    }
+  } catch (e) { /* file:// or sandboxed frame */ }
+
+  root.setAttribute("lang", lang);
+  root.className += " zg-lang-" + lang;
+
+  /* While English is being applied the page is held invisible for a
+     moment, so Albanian never flashes. Released at DOMContentLoaded,
+     with a safety net in case anything fails. */
+  if (EN) {
+    root.className += " zg-i18n-pending";
+    var hold = d.createElement("style");
+    hold.setAttribute("data-zg", "hold");
+    hold.textContent = "html.zg-i18n-pending body{visibility:hidden!important}";
+    (d.head || root).appendChild(hold);
+    setTimeout(release, 3000);
+  }
+  function release() {
+    root.className = root.className.replace(/\s*zg-i18n-pending/g, "");
+  }
+
+  /* ---------------------------------------------------------------
+     3. Dictionary
+     --------------------------------------------------------------- */
+  var STR = Object.create(null);   /* exact text            */
+  var BLK = Object.create(null);   /* whole element (HTML)  */
+  var nBLK = 0;
+  var PAT = [];                    /* [RegExp, replacement] */
+  var AST = Object.create(null);   /* image swaps           */
+
+  function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  function add(pack) {
+    if (!pack) return;
+    var k, s = pack.strings || {}, b = pack.html || {}, a = pack.assets || {};
+    for (k in s) if (own(s, k)) STR[norm(k)] = s[k];
+    for (k in b) if (own(b, k)) { BLK[norm(k)] = b[k]; nBLK++; }
+    for (k in a) if (own(a, k)) AST[k] = a[k];
+    var p = pack.patterns || [];
+    for (var i = 0; i < p.length; i++) {
+      PAT.push([p[i][0] instanceof RegExp ? p[i][0] : new RegExp(p[i][0]), p[i][1]]);
+    }
+  }
+
+  var LETTER = /[A-Za-zÀ-ɏ]/;
+
+  /* Returns the translation, or null when there is none. Leading and
+     trailing spaces are kept so inline text still joins correctly. */
+  function lookup(s) {
+    if (typeof s !== "string" || !s) return null;
+    var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+    var core = norm(m[2]);
+    if (!core || !LETTER.test(core)) return null;
+    var v = STR[core];
+    if (v == null) {
+      for (var i = 0; i < PAT.length; i++) {
+        var re = PAT[i][0], rep = PAT[i][1];
+        re.lastIndex = 0;
+        var mm = re.exec(core);
+        if (!mm) continue;
+        re.lastIndex = 0;
+        if (typeof rep === "function") v = core.replace(re, rep);
+        /* "$1" inserts a captured part as it is, "$T1" inserts it translated */
+        else v = String(rep).replace(/\$(T?)(\d)/g, function (_, tr, n) {
+          var g = mm[+n] == null ? "" : mm[+n];
+          if (!tr) return g;
+          var x = STR[norm(g)];
+          return x == null ? g : x;
+        });
+        break;
+      }
+    }
+    if (v == null || v === core) return null;
+    return m[1] + v + m[3];
+  }
+
+  function t(s) {
+    if (!EN) return s;
+    var r = lookup(s);
+    return r == null ? s : r;
+  }
+
+  /* Content objects (content.js and similar) are translated in place,
+     before the page builds itself from them. Keys that are identifiers,
+     not text, are never touched. Per site:
+       ZGI18N.localizeData(window.DATA, { skip: ["code"], allow: ["type"] })
+     skip = more identifier keys; allow = keys from the list below that
+     hold visible text in that site's data. */
+  var SKIP_KEYS = {
+    id: 1, key: 1, slug: 1, icon: 1, group: 1, cat: 1, type: 1, kind: 1,
+    href: 1, url: 1, link: 1, color: 1, colour: 1, accent: 1, tone: 1, theme: 1,
+    CALL_PHONE: 1, WHATSAPP: 1, EMAIL: 1, DISPLAY_PHONE: 1
+  };
+  function localizeData(obj, opts) {
+    if (typeof obj === "string") obj = w[obj];
+    if (!EN || !obj || typeof obj !== "object") return obj;
+    var skip = {}, k, extra = (opts && opts.skip) || [];
+    for (k in SKIP_KEYS) skip[k] = 1;
+    for (var i = 0; i < extra.length; i++) skip[extra[i]] = 1;
+    extra = (opts && opts.allow) || [];          /* keys that hold visible text here */
+    for (i = 0; i < extra.length; i++) delete skip[extra[i]];
+    var seen = [];
+    (function walk(o) {
+      if (!o || typeof o !== "object" || seen.indexOf(o) > -1) return;
+      seen.push(o);
+      for (var key in o) {
+        if (!own(o, key)) continue;
+        var v = o[key];
+        if (typeof v === "string") {
+          if (skip[key] && !Array.isArray(o)) continue;
+          if (own(AST, v)) { o[key] = AST[v]; continue; }
+          var r = lookup(v);
+          if (r != null) o[key] = r;
+        } else if (v && typeof v === "object") {
+          if (skip[key] && !Array.isArray(o)) continue;
+          walk(v);
+        }
+      }
+    })(obj);
+    return obj;
+  }
+
+  /* ---------------------------------------------------------------
+     4. Translating the page (English only)
+     --------------------------------------------------------------- */
+  var ATTRS = ["placeholder", "aria-label", "title", "alt", "data-label",
+    "aria-description", "aria-roledescription", "aria-valuetext", "label",
+    "data-title", "data-text", "data-tooltip"];
+  var SKIP_TAG = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1 };
+  var INLINE = /^(A|ABBR|B|BR|CODE|EM|I|KBD|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|WBR|TIME)$/;
+
+  function skipped(el) {
+    return SKIP_TAG[el.nodeName] === 1 ||
+      el.getAttribute("translate") === "no" ||
+      el.hasAttribute("data-zg-skip");
+  }
+  function insideSkipped(node) {
+    for (var n = node.parentNode; n && n.nodeType === 1; n = n.parentNode) {
+      if (skipped(n)) return true;
+    }
+    return false;
+  }
+
+  function doText(node) {
+    var v = node.nodeValue;
+    if (!v || node.__zg === v) return;
+    /* what a visitor typed (or a textarea's default) is never touched */
+    if (node.parentNode && node.parentNode.nodeName === "TEXTAREA") return;
+    var r = lookup(v);
+    if (r != null) { node.__zg = r; node.nodeValue = r; }
+  }
+
+  function doAttr(el, name) {
+    if (name === "src") {
+      var src = el.getAttribute("src");
+      if (src && own(AST, src)) el.setAttribute("src", AST[src]);
+      return;
+    }
+    if (name === "value") {
+      if (!(el.nodeName === "INPUT" && /^(button|submit|reset)$/i.test(el.type))) return;
+    }
+    var v = el.getAttribute(name);
+    if (!v) return;
+    var r = lookup(v);
+    if (r != null) el.setAttribute(name, r);
+  }
+
+  function doAttrs(el) {
+    for (var i = 0; i < ATTRS.length; i++) {
+      if (el.hasAttribute(ATTRS[i])) doAttr(el, ATTRS[i]);
+    }
+    if (el.nodeName === "IMG" || el.nodeName === "SOURCE") doAttr(el, "src");
+    if (el.nodeName === "INPUT") doAttr(el, "value");
+  }
+
+  /* An element whose text runs through inline tags (a sentence with a
+     <b> or <em> in it) can be translated as a whole, so the English
+     word order is free. Only used for entries in pack.html. */
+  function doBlock(el) {
+    if (!nBLK) return false;
+    var has = false;
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1) {
+        if (!INLINE.test(n.nodeName) || n.id) return false;
+        has = true;
+      }
+    }
+    if (!has) return false;
+    var key = norm(el.textContent);
+    if (!own(BLK, key)) return false;
+    el.innerHTML = BLK[key];
+    return true;
+  }
+
+  function translate(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      if (!insideSkipped(node)) doText(node);
+      return;
+    }
+    if (node.nodeType !== 1 && node.nodeType !== 9 && node.nodeType !== 11) return;
+    if (node.nodeType === 1 && (skipped(node) || insideSkipped(node))) return;
+
+    var tw = d.createTreeWalker(node, 5 /* elements + text */, {
+      acceptNode: function (n) {
+        return n.nodeType === 1 && skipped(n) ? 2 /* reject subtree */ : 1;
+      }
+    });
+    var n = node.nodeType === 1 ? node : tw.nextNode();
+    while (n) {
+      if (n.nodeType === 3) doText(n);
+      else { doAttrs(n); doBlock(n); }
+      n = tw.nextNode();
+    }
+  }
+
+  function doHead() {
+    var title = d.querySelector("title");
+    if (title) { var r = lookup(title.textContent); if (r != null) d.title = norm(r); }
+
+    var metas = d.querySelectorAll('meta[name="description"],meta[property^="og:"],meta[name^="twitter:"]');
+    for (var i = 0; i < metas.length; i++) {
+      var m = metas[i], p = m.getAttribute("property") || "";
+      if (p === "og:locale") { m.setAttribute("content", "en_US"); continue; }
+      if (p === "og:url") { m.setAttribute("content", setParam(m.getAttribute("content"), lang)); continue; }
+      var c = lookup(m.getAttribute("content") || "");
+      if (c != null) m.setAttribute("content", c);
+    }
+    var can = d.querySelector('link[rel="canonical"]');
+    if (can) can.setAttribute("href", setParam(can.getAttribute("href"), lang));
+
+    var lds = d.querySelectorAll('script[type="application/ld+json"]');
+    for (var j = 0; j < lds.length; j++) {
+      try {
+        var data = JSON.parse(lds[j].textContent);
+        localizeData(data, { skip: ["@type", "@context", "telephone", "addressCountry"] });
+        if (data && typeof data === "object" && data.url) data.url = setParam(data.url, lang);
+        lds[j].textContent = JSON.stringify(data);
+      } catch (e) { /* leave it as it is */ }
+    }
+  }
+
+  var observer = null;
+  function watch() {
+    if (observer || !w.MutationObserver) return;
+    observer = new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var r = recs[i];
+        if (r.type === "childList") {
+          for (var j = 0; j < r.addedNodes.length; j++) {
+            translate(r.addedNodes[j]);
+            decorateIn(r.addedNodes[j]);
+          }
+        } else if (r.type === "characterData") {
+          if (!insideSkipped(r.target)) doText(r.target);
+        } else if (r.type === "attributes") {
+          if (r.attributeName === "href") { decorate(r.target); continue; }
+          if (!insideSkipped(r.target) && !skipped(r.target)) doAttr(r.target, r.attributeName);
+        }
+      }
+    });
+    observer.observe(root, {
+      childList: true, subtree: true, characterData: true, attributes: true,
+      attributeFilter: ATTRS.concat(["src", "value", "href"])
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     5. Links to other Zone Group websites carry the language
+     --------------------------------------------------------------- */
+  function groupLink(a) {
+    if (!a || !a.getAttribute) return null;
+    var h = a.getAttribute("href");
+    if (!h || /^(#|mailto:|tel:|javascript:|sms:|whatsapp:)/i.test(h)) return null;
+    var u;
+    try { u = new URL(h, loc.href); } catch (e) { return null; }
+    if (!/^https?:$/.test(u.protocol) || !isGroupHost(u.hostname)) return null;
+    if (u.hostname === loc.hostname) return null;   /* same site: no need */
+    return u;
+  }
+  function decorate(a, force) {
+    if (a.hasAttribute && a.hasAttribute("data-zg-lang")) return;
+    var u = groupLink(a);
+    if (!u) return;
+    if (!EN && !force) return;   /* Albanian keeps clean links until used */
+    var next = setParam(u.toString(), lang, true);
+    if (a.getAttribute("href") !== next) a.setAttribute("href", next);
+  }
+  function decorateIn(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.nodeName === "A") decorate(node);
+    var as = node.querySelectorAll ? node.querySelectorAll("a[href]") : [];
+    for (var i = 0; i < as.length; i++) decorate(as[i]);
+  }
+  /* ... and the language is added the moment a link is used, whichever
+     way it is opened (click, keyboard, middle click, new tab menu). */
+  function onUse(e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (a) decorate(a, true);
+  }
+  ["mousedown", "touchstart", "click", "auxclick", "contextmenu", "keydown"].forEach(function (type) {
+    d.addEventListener(type, onUse, { capture: true, passive: true });
+  });
+
+  /* ---------------------------------------------------------------
+     6. Switching
+     --------------------------------------------------------------- */
+  function set(l) {
+    l = valid(l);
+    if (!l) return;
+    persist(l);
+    if (l === lang) return;
+    try {
+      w.sessionStorage.setItem("zg_scroll", JSON.stringify({
+        p: loc.pathname, y: w.pageYOffset || root.scrollTop || 0
+      }));
+    } catch (e) { /* storage off: page opens at the top */ }
+    loc.replace(pageUrl(l));
+  }
+
+  function restoreScroll() {
+    var s = null;
+    try {
+      s = JSON.parse(w.sessionStorage.getItem("zg_scroll") || "null");
+      w.sessionStorage.removeItem("zg_scroll");
+    } catch (e) { return; }
+    if (!s || s.p !== loc.pathname || !s.y) return;
+    var go = function () {
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      w.scrollTo(0, s.y);
+      root.style.scrollBehavior = prev;
+    };
+    go();
+    w.addEventListener("load", function () { go(); setTimeout(go, 120); });
+  }
+
+  var NAMES = { sq: "Shqip", en: "English" };
+  var GROUP_LABEL = { sq: "Gjuha e faqes", en: "Site language" };
+
+  /* <div class="zg-lang"> SQ | EN </div> — links, so they also work
+     without JavaScript and can be followed by search engines. */
+  function switcher(opts) {
+    opts = opts || {};
+    var box = d.createElement("div");
+    box.className = "zg-lang" + (opts.className ? " " + opts.className : "");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", GROUP_LABEL[lang]);
+    box.setAttribute("data-zg-skip", "");
+    for (var i = 0; i < LANGS.length; i++) {
+      var l = LANGS[i];
+      var a = d.createElement("a");
+      a.className = "zg-lang__o";
+      a.href = pageUrl(l);
+      a.setAttribute("hreflang", l);
+      a.setAttribute("lang", l);
+      a.setAttribute("data-zg-lang", l);
+      a.setAttribute("aria-label", NAMES[l]);
+      a.title = NAMES[l];
+      if (l === lang) a.setAttribute("aria-current", "true");
+      a.textContent = l.toUpperCase();
+      box.appendChild(a);
+    }
+    return box;
+  }
+
+  d.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-zg-lang]") : null;
+    if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    set(a.getAttribute("data-zg-lang"));
+  });
+
+  function mountSwitchers() {
+    var spots = d.querySelectorAll("[data-zg-lang-switch]");
+    for (var i = 0; i < spots.length; i++) {
+      if (!spots[i].querySelector(".zg-lang")) {
+        spots[i].appendChild(switcher({ className: spots[i].getAttribute("data-zg-lang-switch") || "" }));
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     7. Start
+     --------------------------------------------------------------- */
+  if (EN) watch();
+
+  function ready() {
+    if (EN) {
+      doHead();
+      translate(d.body);
+      decorateIn(d.body);
+    }
+    mountSwitchers();
+    release();
+    restoreScroll();
+    try {
+      d.dispatchEvent(new CustomEvent("zg:ready", { detail: { lang: lang } }));
+    } catch (e) { /* very old browser */ }
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready);
+  else ready();
+
+  w.ZGI18N = {
+    lang: lang,
+    languages: LANGS.slice(),
+    defaultLang: DEF,
+    root: ROOT,
+    t: t,
+    add: add,
+    localizeData: localizeData,
+    translate: function (node) { if (EN) translate(node || d.body); },
+    set: set,
+    link: function (url, l) { return setParam(url, valid(l) || lang, true); },
+    pageUrl: pageUrl,
+    switcher: switcher,
+    isGroupHost: isGroupHost
+  };
+})(window, document);
+
+</script>
+<script>
+/* =====================================================================
+   ZONE GROUP ELEVATORS — ENGLISH DICTIONARY (SQ → EN)
+   ---------------------------------------------------------------------
+   Albanian is the original language of this site. The English version
+   is produced in the visitor's browser from this file by zg/zg-i18n.js
+   — no translation service, no server, no build step.
+
+   Every line pairs the exact Albanian text (left) with its English
+   version (right). When you change a sentence in index.html or in the
+   content file, change the same sentence on the left here and update
+   the English on the right. A sentence that is not listed here stays
+   in Albanian on the English page.
+   ===================================================================== */
+window.ZGI18N && ZGI18N.add({
+  strings: {
+    /* ---- index.html ---- */
+    "Zone Group Elevators — Instalim, mirëmbajtje dhe modernizim ashensorësh": "Zone Group Elevators — Elevator installation, maintenance and modernization",
+    "Zone Group Elevators instalon, mirëmban, modernizon dhe servison ashensorë për ndërtesa banimi, objekte komerciale dhe publike. Kërkoni ofertë ose planifikoni një servis.": "Zone Group Elevators installs, maintains, modernizes and services elevators for residential buildings and for commercial and public facilities. Request a quote or schedule a service visit.",
+    "Instalim, mirëmbajtje, modernizim dhe servis profesional i ashensorëve për ndërtesa banimi, objekte komerciale dhe publike.": "Professional elevator installation, maintenance, modernization and service for residential buildings and for commercial and public facilities.",
+    "Kalo te përmbajtja": "Skip to content",
+    "Navigim sipas seksioneve": "Section navigation",
+    "Ballina": "Home",
+    "Zone Group Elevators — ballina": "Zone Group Elevators — home",
+    "Navigimi kryesor": "Main navigation",
+    "Telefono direkt": "Call directly",
+    "Menyja": "Menu",
+    "Navigimi mobil": "Mobile navigation",
+    "Shërbimet tona": "Our services",
+    "Katër fusha pune, një ekip i vetëm": "Four areas of work, one single team",
+    "Instalim, modernizim, mirëmbajtje dhe konsulencë teknike — për objekte të reja dhe për sisteme që janë në punë prej vitesh.": "Installation, modernization, maintenance and technical consulting — for new buildings and for systems that have been running for years.",
+    "Filtro shërbimet": "Filter services",
+    "Instalime të reja": "New installations",
+    "Modernizim": "Modernization",
+    "Mirëmbajtje": "Maintenance",
+    "Servis dhe riparim": "Service and repair",
+    "Konsultim teknik": "Technical consultation",
+    "Mbyll": "Close",
+    /* ---- content.js ---- */
+    "Gjithë Kosova": "All of Kosovo",
+    "E hënë – e shtunë, 09:00 – 18:00": "Monday – Saturday, 09:00 – 18:00",
+    "Prishtinë & Mitrovicë": "Prishtina & Mitrovica",
+    "Mbyll menynë": "Close menu",
+    "Të gjitha": "All",
+    "shërbim": "service",
+    "shërbime": "services",
+    "Asnjë shërbim në këtë kategori. Telefononi": "No services in this category. Call",
+    "dhe pyesni për kërkesën tuaj.": "and ask about your request.",
+    "Detajet": "Details",
+    "Kërko ofertë": "Request a quote",
+    "Shiko detajet për": "View details for",
+    "Çfarë përfshihet": "What's included",
+    "Telefono": "Call",
+    "Përmendni shërbimin kur telefononi —": "Mention the service when you call —",
+    "Duke përgatitur kërkesën…": "Preparing your request…",
+    "Kërkesa juaj është gati": "Your request is ready",
+    "Zgjidhni si dëshironi ta dërgoni. Të dhënat plotësohen vetvetiu.": "Choose how you would like to send it. Your details are filled in automatically.",
+    "Dërgo me email": "Send by email",
+    "Dërgo në WhatsApp": "Send via WhatsApp",
+    "Telefono tani": "Call now",
+    "Kthehu te formulari": "Back to the form",
+    "Shkruani emrin dhe mbiemrin.": "Enter your full name.",
+    "Shkruani një numër telefoni ku mund t'ju kontaktojmë.": "Enter a phone number where we can reach you.",
+    "Numri i telefonit duhet të ketë së paku tetë shifra.": "The phone number must have at least eight digits.",
+    "Shkruani një email të vlefshëm ose lëreni fushën bosh.": "Enter a valid email or leave the field blank.",
+    "Zgjidhni llojin e objektit.": "Select the building type.",
+    "Zgjidhni shërbimin që ju nevojitet.": "Select the service you need.",
+    "Përshkruani shkurt çfarë ju nevojitet.": "Briefly describe what you need.",
+    "Plotësoni fushat e shënuara më poshtë.": "Complete the fields marked below.",
+    "Shërbimet": "Services",
+    "Zgjidhjet": "Solutions",
+    "Instalime": "Installation",
+    "Modernizimi": "Modernization",
+    "Mirëmbajtja": "Maintenance",
+    "Pse ne": "Why us",
+    "Procesi": "Process",
+    "Oferta": "Quote",
+    "Kontakti": "Contact",
+    "Ashensorë · Instalim, mirëmbajtje, modernizim": "Elevators · Installation, maintenance, modernization",
+    "Lëvizje e sigurt.": "Safe movement.",
+    "Standard më i lartë.": "A higher standard.",
+    "Shiko shërbimet": "View services",
+    "Mbulimi": "Coverage",
+    "Fusha shërbimi": "Service areas",
+    "Shtatë": "Seven",
+    "Përgjigje": "Response",
+    "Brenda 24 orëve": "Within 24 hours",
+    "Kabinë premium": "Premium cabin",
+    "Instalim dhe modernizim": "Installation and modernization",
+    "Sisteme të konfiguruara sipas objektit": "Systems configured to suit each building",
+    "Vizatim teknik i një kabine ashensori me panel operativ": "Technical drawing of an elevator cabin with an operating panel",
+    "Instalimi i ashensorëve": "Elevator installation",
+    "Instalim": "Installation",
+    "Instalim profesional për ndërtesa të reja dhe objekte ekzistuese, nga matja e boshtit deri te vënia në punë.": "Professional installation for new and existing buildings, from shaft measurement to commissioning.",
+    "Çdo instalim fillon me matjen e boshtit dhe analizën e kërkesave të objektit: numri i kateve, kapaciteti, frekuenca e përdorimit dhe hapësira në dispozicion. Mbi këtë bazë propozojmë sistemin e duhur, përgatisim planin teknik dhe realizojmë montimin me ekip të certifikuar. Para dorëzimit sistemi testohet dhe konfigurohet sipas standardeve të sigurisë, dhe ju pajisim me dokumentacionin teknik.": "Every installation starts with measuring the shaft and analyzing the building's requirements: the number of floors, capacity, frequency of use and available space. On this basis we propose the right system, prepare the technical plan and carry out the assembly with a certified team. Before handover, the system is tested and configured to safety standards, and we provide you with the technical documentation.",
+    "Matje dhe analizë e boshtit para çdo propozimi": "Shaft measurement and analysis before every proposal",
+    "Plan teknik i miratuar para fillimit të punës": "Technical plan approved before work begins",
+    "Montim nga ekip i certifikuar": "Assembly by a certified team",
+    "Testim dhe konfigurim para dorëzimit": "Testing and configuration before handover",
+    "Dokumentacion teknik i plotë": "Complete technical documentation",
+    "Mirëmbajtja e ashensorëve": "Elevator maintenance",
+    "Kontrolle periodike që e mbajnë ashensorin në punë të sigurt dhe i parandalojnë defektet para se të ndodhin.": "Periodic inspections that keep the elevator running safely and prevent faults before they happen.",
+    "Mirëmbajtja periodike është mënyra më e lirë për ta mbajtur një ashensor në punë. Në çdo vizitë kontrollojmë sistemin e frenimit, litarët ose rripat, dyert dhe fotoqelizat, panelin e kontrollit, ndriçimin dhe alarmin. Pjesët që fillojnë të konsumohen zëvendësohen para se të shkaktojnë ndalje. Pas çdo vizite merrni raport me gjendjen e sistemit dhe punët e kryera.": "Periodic maintenance is the most economical way to keep an elevator in service. On every visit we check the braking system, the ropes or belts, the doors and photocells, the control panel, the lighting and the alarm. Parts that begin to wear are replaced before they cause a breakdown. After each visit you receive a report on the condition of the system and the work carried out.",
+    "Kontroll i sistemit të frenimit dhe i litarëve": "Inspection of the braking system and ropes",
+    "Kontroll i dyerve, fotoqelizave dhe sensorëve": "Inspection of doors, photocells and sensors",
+    "Testim i alarmit dhe i komunikimit emergjent": "Testing of the alarm and emergency communication",
+    "Zëvendësim i pjesëve të konsumuara": "Replacement of worn parts",
+    "Raport i shkruar pas çdo vizite": "Written report after every visit",
+    "Modernizimi i ashensorëve": "Elevator modernization",
+    "Përditësim i sistemeve ekzistuese me teknologji më efikase, komoditet më të lartë dhe standarde më të avancuara sigurie.": "Upgrading existing systems with more efficient technology, greater comfort and more advanced safety standards.",
+    "Një ashensor i vjetër rrallë ka nevojë të zëvendësohet i tëri. Në shumicën e rasteve mjafton modernizimi i pjesëve kritike: kontrolli elektronik, motori, dyert, kabina dhe sistemet e sigurisë. Rezultati është lëvizje më e qetë, konsum më i ulët i energjisë, pritje më e shkurtër dhe një kabinë që duket si e re — zakonisht me kosto dhe ndërprerje dukshëm më të vogël se një instalim i ri.": "An old elevator rarely needs to be replaced entirely. In most cases it is enough to modernize the critical components: the electronic control, the motor, the doors, the cabin and the safety systems. The result is smoother movement, lower energy consumption, shorter waiting times and a cabin that looks like new — usually at a noticeably lower cost and with far less disruption than a new installation.",
+    "Vlerësim i gjendjes së sistemit ekzistues": "Assessment of the existing system's condition",
+    "Propozim me faza dhe kosto të ndara": "Proposal with separate phases and costs",
+    "Ndërprerje minimale për banorët ose stafin": "Minimal disruption for residents or staff",
+    "Konsum më i ulët i energjisë": "Lower energy consumption",
+    "Standarde bashkëkohore të sigurisë": "Contemporary safety standards",
+    "Servisi dhe riparimi": "Service and repair",
+    "Diagnostikim dhe riparim i defekteve teknike — nga ndalja e papritur te problemet e dyerve dhe të kontrollit.": "Diagnosis and repair of technical faults — from unexpected stops to door and control problems.",
+    "Kur një ashensor ndalon, problemi i parë është gjetja e shkakut. Ekipi vjen me pajisje diagnostike, lokalizon defektin dhe ju thotë qartë çfarë duhet riparuar dhe sa kushton para se të fillojë puna. Riparojmë defekte të kontrollit elektronik, dyerve, motorit, sistemit të frenimit dhe sensorëve, duke përdorur pjesë që përputhen me sistemin ekzistues.": "When an elevator stops, the first task is finding the cause. The team arrives with diagnostic equipment, locates the fault and tells you clearly what needs repairing and what it costs before work begins. We repair faults in the electronic control, doors, motor, braking system and sensors, using parts that match the existing system.",
+    "Diagnostikim me pajisje profesionale": "Diagnostics with professional equipment",
+    "Kosto e qartë para fillimit të riparimit": "Clear costs before the repair begins",
+    "Riparim i kontrollit, dyerve dhe motorit": "Repair of controls, doors and motors",
+    "Pjesë të përshtatura me sistemin ekzistues": "Parts matched to the existing system",
+    "Testim i plotë pas çdo ndërhyrjeje": "Full testing after every intervention",
+    "Ashensorë për ndërtesa banimi": "Elevators for residential buildings",
+    "Zgjidhje për ndërtesa kolektive dhe komplekse rezidenciale, të llogaritura sipas numrit të banesave dhe kateve.": "Solutions for apartment buildings and residential complexes, sized according to the number of apartments and floors.",
+    "Në një ndërtesë banimi ashensori punon çdo ditë gjatë tërë vitit, dhe kostoja e mirëmbajtjes ndahet mes banorëve. Prandaj sistemi zgjidhet që në fillim me kapacitet të llogaritur sipas numrit të banesave, me konsum të ulët energjie dhe me pjesë që gjenden lehtë në treg. Bashkëpunojmë me investitorë, administratorë ndërtesash dhe këshilla banorësh.": "In a residential building, the elevator runs every day throughout the year, and the maintenance cost is shared among the residents. That is why the system is chosen from the start with a capacity calculated for the number of apartments, with low energy consumption and with parts that are easy to find on the market. We work with investors, building managers and residents' associations.",
+    "Kapacitet i llogaritur sipas numrit të banesave": "Capacity calculated for the number of apartments",
+    "Konsum i ulët i energjisë": "Low energy consumption",
+    "Punë e qetë, e përshtatshme për ndërtesa banimi": "Quiet operation, suitable for residential buildings",
+    "Pjesë të disponueshme lehtë në treg": "Parts readily available on the market",
+    "Bashkëpunim me administratorë dhe këshilla banorësh": "Cooperation with building managers and residents' associations",
+    "Ashensorë për objekte komerciale": "Elevators for commercial buildings",
+    "Sisteme për zyra, hotele, qendra tregtare dhe objekte me fluks të lartë përdoruesish.": "Systems for offices, hotels, shopping centers and high-traffic buildings.",
+    "Në objekte komerciale ashensori matet me kohën e pritjes. Sistemet që instalojmë projektohen për fluks të lartë: shpejtësi dhe kapacitet të përshtatur, dyer me hapje të shpejtë dhe kontroll që i shpërndan thirrjet në mënyrë efikase kur ka disa kabina. Për hotele dhe klinika marrim parasysh edhe qetësinë, qasjen për persona me aftësi të kufizuara dhe transportin e pajisjeve.": "In commercial buildings, an elevator is judged by waiting time. The systems we install are designed for high traffic: matched speed and capacity, fast-opening doors and controls that dispatch calls efficiently when there are several cabins. For hotels and clinics we also take into account quiet operation, accessibility for people with disabilities and the transport of equipment.",
+    "Projektim sipas fluksit të pritur të përdoruesve": "Design based on expected passenger traffic",
+    "Kontroll efikas kur objekti ka disa kabina": "Efficient control when the building has several cabins",
+    "Qasje pa pengesa për të gjithë përdoruesit": "Barrier-free access for all users",
+    "Zgjidhje për transport pajisjesh dhe mallrash": "Solutions for transporting equipment and goods",
+    "Mirëmbajtje me kontratë vjetore": "Maintenance under an annual contract",
+    "Zgjidhje të personalizuara": "Custom solutions",
+    "Konsulencë": "Consulting",
+    "Konsultim teknik dhe konfigurim i sistemit sipas objektit, kapacitetit dhe kërkesave të projektit.": "Technical consultation and system configuration according to the building, capacity and project requirements.",
+    "Jo çdo objekt hyn në një katalog. Nëse keni bosht me përmasa jo standarde, kufizime në lartësi, kërkesa arkitektonike për kabinën ose një projekt ende në fazë vizatimi, punojmë me ju dhe me arkitektin derisa të gjejmë konfigurimin që funksionon. Përfshihen zgjedhja e materialeve të kabinës, ndriçimi, paneli operativ dhe integrimi me sistemet e objektit.": "Not every building fits a catalog. If you have a shaft with non-standard dimensions, height restrictions, architectural requirements for the cabin or a project still at the drawing stage, we work with you and your architect until we find the configuration that works. This includes the choice of cabin materials, lighting, the operating panel and integration with the building's systems.",
+    "Konsultim që në fazën e projektimit": "Consultation from the design phase",
+    "Zgjidhje për boshte me përmasa jo standarde": "Solutions for shafts with non-standard dimensions",
+    "Përzgjedhje materialesh dhe ndriçimi për kabinën": "Selection of cabin materials and lighting",
+    "Integrim me sistemet ekzistuese të objektit": "Integration with the building's existing systems",
+    "Bashkëpunim me arkitektë dhe investitorë": "Cooperation with architects and investors",
+    "Zgjidhje për çdo objekt": "Solutions for every building",
+    "Sistemi zgjidhet sipas objektit, jo anasjelltas": "The system is chosen to suit the building, not the other way around",
+    "Dy ndërtesa me të njëjtin numër katesh mund të kërkojnë dy ashensorë krejt të ndryshëm. Para se të propozojmë çfarëdo sistemi, matim dhe vlerësojmë gjashtë gjëra.": "Two buildings with the same number of floors can require two completely different elevators. Before we propose any system, we measure and assess six things.",
+    "Vizatim teknik i një ndërtese moderne me bosht ashensori të xhamtë": "Technical drawing of a modern building with a glass elevator shaft",
+    "Lloji i ndërtesës": "Building type",
+    "Banim, zyra, hotel, klinikë apo objekt publik": "Residential, office, hotel, clinic or public building",
+    "Numri i kateve": "Number of floors",
+    "Nga objekte të ulëta te ndërtesa shumëkatëshe": "From low-rise to multi-story buildings",
+    "Kapaciteti i nevojshëm": "Required capacity",
+    "Numri i personave dhe pesha maksimale": "Number of passengers and maximum load",
+    "Frekuenca e përdorimit": "Frequency of use",
+    "Sa ngarkohet sistemi në orët e pikut": "How heavily the system is used at peak hours",
+    "Kërkesat teknike": "Technical requirements",
+    "Përmasat e boshtit, energjia, hapësira teknike": "Shaft dimensions, power supply, technical space",
+    "Standardet e sigurisë": "Safety standards",
+    "Pajisjet mbrojtëse dhe kontrollet e detyrueshme": "Protective equipment and mandatory inspections",
+    "Punojmë me": "We work with",
+    "Ndërtesa banimi": "Residential buildings",
+    "Banesa kolektive": "Apartment complexes",
+    "Zyra": "Offices",
+    "Hotele": "Hotels",
+    "Qendra tregtare": "Shopping centers",
+    "Klinika dhe spitale": "Clinics and hospitals",
+    "Objekte publike": "Public buildings",
+    "Objekte komerciale": "Commercial buildings",
+    "Ndërtesa të reja": "New buildings",
+    "Objekte për modernizim": "Buildings due for modernization",
+    "Nga konsultimi te vënia në punë": "From consultation to commissioning",
+    "Për ndërtesa të reja, sa më herët të përfshihemi aq më i lirë del sistemi. Kur boshti planifikohet bashkë me ashensorin, shmangen ndryshimet e kushtueshme në fazën e ndërtimit dhe kabina del me përmasat maksimale që lejon hapësira.": "For new buildings, the earlier we are involved, the more economical the system turns out. When the shaft is planned together with the elevator, costly changes during construction are avoided and the cabin gets the maximum dimensions the space allows.",
+    "Punojmë me investitorë, kompani ndërtimi dhe arkitektë që nga faza e vizatimit.": "We work with investors, construction companies and architects from the drawing stage.",
+    "Vizatim teknik i boshtit të ashensorit me shina, kabinë dhe kundërpeshë": "Technical drawing of an elevator shaft with guide rails, cabin and counterweight",
+    "Matja dhe analiza e boshtit": "Shaft measurement and analysis",
+    "Verifikojmë përmasat, hapësirën teknike dhe furnizimin me energji.": "We verify the dimensions, technical space and power supply.",
+    "Zgjedhja e sistemit": "System selection",
+    "Përcaktojmë kapacitetin, shpejtësinë, dyert dhe pajisjen e kabinës.": "We determine the capacity, speed, doors and cabin fit-out.",
+    "Montimi nga ekipi teknik": "Assembly by the technical team",
+    "Shinat, kabina, motori dhe kontrolli montohen sipas planit të miratuar.": "The rails, cabin, motor and control are installed according to the approved plan.",
+    "Testimi dhe vënia në punë": "Testing and commissioning",
+    "Sistemi testohet nën ngarkesë dhe dorëzohet me dokumentacion.": "The system is load-tested and handed over with documentation.",
+    "Mbani boshtin. Ndërroni atë që ka rëndësi": "Keep the shaft. Replace what matters",
+    "Modernizimi bëhet me faza, sipas buxhetit dhe sipas asaj që ka nevojë më urgjente. Këto janë pjesët që përditësohen më shpesh.": "Modernization is done in phases, according to your budget and to what is most urgent. These are the components that are upgraded most often.",
+    "Krahasim teknik mes një kabine të vjetër dhe një kabine të modernizuar": "Technical comparison between an old cabin and a modernized cabin",
+    "Kontroll elektronik": "Electronic control",
+    "Panel kontrolli i ri, me diagnostikë dhe ndalje më të buta.": "A new control panel, with diagnostics and smoother stops.",
+    "Panele operative": "Operating panels",
+    "Butona dhe ekrane të lexueshme, me sinjalizim zanor.": "Legible buttons and displays, with audio signals.",
+    "Dyert automatike": "Automatic doors",
+    "Hapje e qetë, sensorë sigurie dhe mbyllje e kontrolluar.": "Quiet opening, safety sensors and controlled closing.",
+    "Motorë dhe sisteme lëvizëse": "Motors and drive systems",
+    "Lëvizje pa dridhje dhe konsum dukshëm më i ulët.": "Vibration-free movement and noticeably lower consumption.",
+    "Ndriçim": "Lighting",
+    "Ndriçim LED me jetëgjatësi të lartë dhe energji minimale.": "Long-life LED lighting with minimal energy use.",
+    "Kabina": "Cabin",
+    "Materiale të reja, pasqyrë, dysheme dhe dorëza sipas objektit.": "New materials, mirror, flooring and handrails to suit the building.",
+    "Sisteme sigurie": "Safety systems",
+    "Frenim emergjent, alarm dhe komunikim me botën e jashtme.": "Emergency braking, alarm and communication with the outside world.",
+    "Teknologji efikase": "Efficient technology",
+    "Rikuperim energjie dhe kursim kur ashensori nuk përdoret.": "Energy recovery and savings when the elevator is idle.",
+    "Mirëmbajtje dhe servis": "Maintenance and service",
+    "Defektet lajmërohen para se të ndodhin": "Faults announce themselves before they happen",
+    "Shumica e ndaljeve nuk vijnë papritur. Dyer që mbyllen ngadalë, dridhje në nisje, zhurmë nga dhoma teknike apo ndriçim që pulson janë shenja që një kontroll periodik i kap me kohë — kur riparimi është ende i vogël dhe ashensori nuk ka nevojë të dalë nga përdorimi.": "Most breakdowns do not come out of nowhere. Doors that close slowly, vibration on departure, noise from the machine room or flickering lights are signs that a periodic inspection catches in time — while the repair is still small and the elevator does not need to be taken out of service.",
+    "Vizatim teknik i dhomës së makinerisë me motor, rrotë tërheqëse dhe panel kontrolli": "Technical drawing of the machine room with motor, traction sheave and control panel",
+    "Kontratë mirëmbajtjeje": "Maintenance contract",
+    "Për ndërtesa që duan kosto të parashikueshme.": "For buildings that want predictable costs.",
+    "Vizita periodike sipas planit të rënë dakord": "Periodic visits according to the agreed plan",
+    "Raport i shkruar pas çdo kontrolli": "Written report after every inspection",
+    "Prioritet në rast defekti": "Priority in case of a fault",
+    "Çmim vjetor i njohur paraprakisht": "Annual price known in advance",
+    "Ndërhyrje me thirrje": "On-call service",
+    "Për defekte të veçanta ose objekte pa kontratë.": "For individual faults or buildings without a contract.",
+    "Diagnostikim në objekt": "On-site diagnostics",
+    "Kosto e qartë para fillimit të punës": "Clear costs before work begins",
+    "Riparim dhe testim i plotë": "Repair and full testing",
+    "Rekomandime me shkrim pas ndërhyrjes": "Written recommendations after the intervention",
+    "Pse Zone Group Elevators?": "Why Zone Group Elevators?",
+    "Tetë arsye që i mbajmë me punë, jo me fjalë": "Eight reasons we prove with work, not words",
+    "Ekspertizë profesionale": "Professional expertise",
+    "Ekip teknik i trajnuar për instalim, modernizim dhe diagnostikim.": "A technical team trained in installation, modernization and diagnostics.",
+    "Instalime të sigurta": "Safe installations",
+    "Asnjë sistem nuk dorëzohet para se të plotësojë kërkesat e sigurisë.": "No system is handed over before it meets the safety requirements.",
+    "Teknologji moderne": "Modern technology",
+    "Kontroll elektronik, motorë efikasë dhe dyer bashkëkohore.": "Electronic control, efficient motors and contemporary doors.",
+    "Standard i lartë i punës": "High standard of work",
+    "Punë e pastër në objekt dhe afate që i komunikojmë qartë.": "Clean work on site and timelines we communicate clearly.",
+    "Konfigurimi ndjek objektin, kërkesat dhe buxhetin tuaj.": "The configuration follows your building, requirements and budget.",
+    "Mirëmbajtje profesionale": "Professional maintenance",
+    "Kontrolle periodike me raport të shkruar pas çdo vizite.": "Periodic inspections with a written report after every visit.",
+    "Mbështetje teknike": "Technical support",
+    "Një numër i vetëm për pyetje teknike, servis dhe pjesë.": "One number for technical questions, service and parts.",
+    "Përkushtim ndaj sigurisë": "Commitment to safety",
+    "Siguria e përdoruesit është kriteri i parë në çdo vendim teknik.": "User safety is the first criterion in every technical decision.",
+    "Si funksionon?": "How does it work?",
+    "Gjashtë hapa, pa surpriza": "Six steps, no surprises",
+    "Na kontaktoni": "Contact us",
+    "Telefononi ose plotësoni formularin dhe përshkruani shkurt objektin.": "Call or fill in the form and briefly describe the building.",
+    "Analizojmë objektin dhe kërkesat": "We analyze the building and the requirements",
+    "Vizitojmë objektin, masim boshtin dhe vlerësojmë kushtet teknike.": "We visit the building, measure the shaft and assess the technical conditions.",
+    "Propozojmë zgjidhjen e përshtatshme": "We propose the right solution",
+    "Merrni propozim me sistemin e rekomanduar, afatin dhe koston.": "You receive a proposal with the recommended system, timeline and cost.",
+    "Planifikojmë dhe realizojmë punën": "We plan and carry out the work",
+    "Caktojmë datat, koordinohemi me objektin dhe kryejmë ndërhyrjen.": "We set the dates, coordinate with the building and carry out the work.",
+    "Testojmë dhe konfigurojmë sistemin": "We test and configure the system",
+    "Sistemi testohet nën ngarkesë para se të vihet në përdorim.": "The system is load-tested before it is put into service.",
+    "Ofrojmë mirëmbajtje dhe mbështetje": "We provide maintenance and support",
+    "Vazhdojmë me kontrolle periodike dhe mbetemi të arritshëm.": "We continue with periodic inspections and remain available.",
+    "Na tregoni për objektin": "Tell us about the building",
+    "Plotësoni formularin dhe kthehemi me një propozim. Nëse e keni më shpejt me telefon, numri është poshtë — përgjigjemi edhe atje.": "Fill in the form and we will get back to you with a proposal. If the phone is quicker for you, the number is below — we answer there too.",
+    "Përgatit kërkesën": "Prepare the request",
+    "Fushat me * janë të detyrueshme.": "Fields marked with * are required.",
+    "Ndërtesë banimi": "Residential building",
+    "Qendër tregtare": "Shopping center",
+    "Klinikë ose spital": "Clinic or hospital",
+    "Objekt publik": "Public building",
+    "Objekt komercial": "Commercial building",
+    "Ndërtesë e re në projekt": "New building in design",
+    "Tjetër": "Other",
+    "Instalim i ri": "New installation",
+    "Servis ose riparim": "Service or repair",
+    "Emri dhe mbiemri *": "Full name *",
+    "EMRI MBIEMRI": "FULL NAME",
+    "Telefoni *": "Phone *",
+    "p.sh. 049 123 456": "e.g. 049 123 456",
+    "emri@shembull.com": "name@example.com",
+    "Lloji i objektit *": "Building type *",
+    "Zgjidhni llojin e objektit": "Select the building type",
+    "Shërbimi *": "Service *",
+    "Zgjidhni shërbimin": "Select the service",
+    "p.sh. 6": "e.g. 6",
+    "Kërkesa juaj *": "Your request *",
+    "Përshkruani shkurt objektin dhe çfarë ju nevojitet…": "Briefly describe the building and what you need…",
+    "Kërkesë për ofertë — Zone Group Elevators": "Quote request — Zone Group Elevators",
+    "Flisni drejtpërdrejt me ekipin": "Talk directly to the team",
+    "Pronarë banesash, administratorë ndërtesash, arkitektë, kompani ndërtimi dhe biznese — na kontaktoni për çfarëdo pyetjeje teknike ose kërkesë për ofertë.": "Apartment owners, building managers, architects, construction companies and businesses — contact us with any technical question or quote request.",
+    "Keni një ashensor që ka nevojë për servis ose modernizim? Telefononi dhe bisedojmë.": "Do you have an elevator that needs service or modernization? Call and let's talk.",
+    /* ---- script.js ---- */
+    "Kalo te": "Go to",
+    "Telefoni": "Phone",
+    "Përgjigjemi gjatë orarit të punës": "We answer during business hours",
+    "Për oferta dhe dokumentacion teknik": "For quotes and technical documentation",
+    "Bazuar në": "Based in",
+    "Orari": "Hours",
+    "Ndërhyrjet planifikohen paraprakisht": "Visits are scheduled in advance",
+    "Emri dhe mbiemri:": "Full name:",
+    "Telefoni:": "Phone:",
+    "Email:": "Email:",
+    "Lloji i objektit:": "Building type:",
+    "Shërbimi:": "Service:",
+    "Numri i kateve:": "Number of floors:",
+    "Kërkesa:": "Request:",
+    "Kërkesë për ofertë": "Quote request"
+  }
+});
+
+</script>
 </head>
 <body>
 
@@ -2513,7 +3876,6 @@ a.contact__value:hover { color: var(--secondary); }
     </span>
     <p class="footer__note" id="footerNote"></p>
     <a class="footer__phone" href="tel:CALL_PHONE_DIGITS" id="footerPhone">—</a>
-    <p class="footer__family" id="footerFamily"></p>
   </div>
 </footer>
 
@@ -2545,14 +3907,8 @@ const DISPLAY_PHONE = "+383 49 588 211";
 const CALL_PHONE    = "+38349588211";
 const EMAIL         = "info@zonegroup-ks.com";
 const COVERAGE      = "Gjithë Kosova";
-const HOURS         = "E hënë – e shtunë, 09:00 – 18:00";
-const BASE_CITY     = "Prishtinë & Mitrovicë";
-
-/* Marka motër — hiqeni linkun nëse nuk ju duhet. */
-const SISTER_BRAND = {
-  name: "Zone Real Estate",
-  url: "https://zonerealestate.net"
-};
+const HOURS     = "E hënë – e shtunë, 09:00 – 18:00";
+const BASE_CITY = "Prishtinë & Mitrovicë";
 
 /* --- Tekstet e ndërfaqes -------------------------------------------- */
 const TEXT = {
@@ -2880,7 +4236,7 @@ const OFFER = {
     "Instalim i ri", "Modernizim", "Mirëmbajtje", "Servis ose riparim", "Konsultim teknik"
   ],
   fields: {
-    name:    { label: "Emri dhe mbiemri *", placeholder: "p.sh. Arben Krasniqi" },
+    name:    { label: "Emri dhe mbiemri *", placeholder: "EMRI MBIEMRI" },
     phone:   { label: "Telefoni *",         placeholder: "p.sh. 049 123 456" },
     email:   { label: "Email",              placeholder: "emri@shembull.com" },
     object:  { label: "Lloji i objektit *", placeholder: "Zgjidhni llojin e objektit" },
@@ -2900,12 +4256,13 @@ const CONTACT = {
 };
 
 window.ZONE = {
-  DISPLAY_PHONE, CALL_PHONE, EMAIL, COVERAGE, HOURS, BASE_CITY, SISTER_BRAND,
+  DISPLAY_PHONE, CALL_PHONE, EMAIL, COVERAGE, HOURS, BASE_CITY,
   TEXT, NAV, HERO, SERVICES, SOLUTIONS, INSTALL, MODERNIZE,
   MAINTENANCE, REASONS, PROCESS, OFFER, CONTACT
 };
 
 </script>
+<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE);</script>
 <script>
 /* =====================================================================
    ZONE GROUP ELEVATORS — page builder
@@ -2916,6 +4273,9 @@ window.ZONE = {
    ===================================================================== */
 (function () {
   "use strict";
+  /* ZONE GROUP i18n: Albanian text -> visitor's language (zg/zg-i18n.js) */
+  var zgT = (window.ZGI18N && window.ZGI18N.t) || function (s) { return s; };
+
 
   var Z = window.ZONE || {};
   var T = Z.TEXT || {};
@@ -3003,13 +4363,6 @@ window.ZONE = {
     }
     setText("footerPhone", DISPLAY_PHONE);
     setText("footerNote", (Z.CONTACT || {}).footerNote);
-
-    var family = el("footerFamily");
-    if (family && Z.SISTER_BRAND && Z.SISTER_BRAND.name) {
-      family.innerHTML = "Pjesë e familjes Zone — " +
-        '<a href="' + esc(Z.SISTER_BRAND.url) + '" target="_blank" rel="noopener">' +
-        esc(Z.SISTER_BRAND.name) + "</a>";
-    }
   }
 
   /* ---------------------------------------------------------------
@@ -3036,7 +4389,7 @@ window.ZONE = {
 
       landingHTML += '<li class="shaft__landing" data-section="' + esc(item.id) + '">' +
         '<button class="shaft__tick" type="button" data-target="' + esc(item.id) + '" ' +
-        'aria-label="' + esc("Kalo te " + item.label) + '"></button></li>';
+        'aria-label="' + esc(zgT("Kalo te ") + item.label) + '"></button></li>';
     }
 
     if (main) main.innerHTML = mainHTML;
@@ -3479,12 +4832,12 @@ window.ZONE = {
     if (!list) return;
 
     var items = [
-      { label: "Telefoni", value: DISPLAY_PHONE, href: "tel:" + CALL_PHONE,
-        note: "Përgjigjemi gjatë orarit të punës" },
-      { label: "Email", value: Z.EMAIL, href: "mailto:" + Z.EMAIL,
-        note: "Për oferta dhe dokumentacion teknik" },
-      { label: "Mbulimi", value: Z.COVERAGE, note: "Bazuar në " + (Z.BASE_CITY || "") },
-      { label: "Orari", value: Z.HOURS, note: "Ndërhyrjet planifikohen paraprakisht" }
+      { label: zgT("Telefoni"), value: DISPLAY_PHONE, href: "tel:" + CALL_PHONE,
+        note: zgT("Përgjigjemi gjatë orarit të punës") },
+      { label: zgT("Email"), value: Z.EMAIL, href: "mailto:" + Z.EMAIL,
+        note: zgT("Për oferta dhe dokumentacion teknik") },
+      { label: zgT("Mbulimi"), value: Z.COVERAGE, note: zgT("Bazuar në ") + (Z.BASE_CITY || "") },
+      { label: zgT("Orari"), value: Z.HOURS, note: zgT("Ndërhyrjet planifikohen paraprakisht") }
     ];
 
     var out = "";
@@ -3609,14 +4962,14 @@ window.ZONE = {
 
   function composeRequest(v) {
     var lines = [
-      "Emri dhe mbiemri: " + v.name,
-      "Telefoni: " + v.phone
+      zgT("Emri dhe mbiemri: ") + v.name,
+      zgT("Telefoni: ") + v.phone
     ];
-    if (v.email) lines.push("Email: " + v.email);
-    lines.push("Lloji i objektit: " + v.object);
-    lines.push("Shërbimi: " + v.service);
-    if (v.floors) lines.push("Numri i kateve: " + v.floors);
-    lines.push("", "Kërkesa:", v.message);
+    if (v.email) lines.push(zgT("Email: ") + v.email);
+    lines.push(zgT("Lloji i objektit: ") + v.object);
+    lines.push(zgT("Shërbimi: ") + v.service);
+    if (v.floors) lines.push(zgT("Numri i kateve: ") + v.floors);
+    lines.push("", zgT("Kërkesa:"), v.message);
     return lines.join("\n");
   }
 
@@ -3650,7 +5003,7 @@ window.ZONE = {
       }
 
       var body = composeRequest(values);
-      var subject = (Z.OFFER || {}).mailSubject || "Kërkesë për ofertë";
+      var subject = (Z.OFFER || {}).mailSubject || zgT("Kërkesë për ofertë");
 
       var mail = el("sentEmail");
       if (mail) {
@@ -3976,6 +5329,469 @@ window.ZONE = {
 
   document.addEventListener("DOMContentLoaded", start);
 })();
+
+</script>
+<script data-company="elevators">
+/*! ==================================================================
+   ZONE GROUP · zg-nav.js — shared group navigation  v1.0
+   ------------------------------------------------------------------
+   IDENTICAL in every ZONE GROUP company repository. It adds:
+     · a slim group bar at the top of the page: return to ZONE GROUP,
+       the list of all group companies, and the SQ / EN switch;
+     · a group band under the site's own footer with every company.
+
+   The company that the visitor is on is taken from the data-company
+   attribute of the <script> tag that loads this file, e.g.
+     <script src="zg/zg-nav.js" data-company="it-telecom"><\/script>
+   Optional: data-fixed=".nav" for a site header that is fixed at the
+   top, and data-footer="off" to leave out the group band.
+
+   To add, rename or re-address a company, edit COMPANIES below and
+   copy this file to every repository (and update data.js on the
+   main site, which has its own copy of the list).
+   ================================================================== */
+(function (w, d) {
+  "use strict";
+  if (w.ZGNav) return;
+
+  var I18N = w.ZGI18N;
+  var LANG = I18N && I18N.lang === "en" ? "en" : "sq";
+
+  /* ---------------------------------------------------------------
+     The group — official names, addresses and brand colours,
+     exactly as published on zonegroup-ks.com
+     --------------------------------------------------------------- */
+  var MAIN = "https://zonegroup-ks.com/";
+
+  var CATEGORIES = [
+    { id: "ndertim",    sq: "Ndërtim & Inxhinieri", en: "Construction & Engineering" },
+    { id: "teknologji", sq: "Teknologji & Rrjete",  en: "Technology & Networks" },
+    { id: "siguri",     sq: "Siguri & Operim",      en: "Security & Operations" },
+    { id: "investime",  sq: "Investime & Furnizim", en: "Investment & Supply" }
+  ];
+
+  var COMPANIES = [
+    { id: "engineering", cat: "ndertim", color: "#C78157",
+      name: "Zone Group Engineering & Construction", short: "Engineering & Construction",
+      url: "https://engineering-construction.zonegroup-ks.com/",
+      sq: "Inxhinieri dhe ndërtim", en: "Engineering and construction" },
+    { id: "electrical", cat: "ndertim", color: "#F2C14E",
+      name: "Zone Group Electrical & Energy", short: "Electrical & Energy",
+      url: "https://electrical-energy.zonegroup-ks.com/",
+      sq: "Elektrike dhe energji", en: "Electrical and energy" },
+    { id: "building-systems", cat: "ndertim", color: "#4CB5A7",
+      name: "Zone Group Building Systems", short: "Building Systems",
+      url: "https://building-systems.zonegroup-ks.com/",
+      sq: "Hyrje dhe sisteme ndërtese", en: "Entrances and building systems" },
+    { id: "sanitary", cat: "ndertim", color: "#27BFC4",
+      name: "Zone Sanitary Systems", short: "Sanitary Systems",
+      url: "https://sanitary-systems.zonegroup-ks.com/",
+      sq: "Sisteme sanitare", en: "Plumbing and sanitary systems" },
+    { id: "elevators", cat: "ndertim", color: "#6F9FBC",
+      name: "Zone Group Elevators", short: "Elevators",
+      url: "https://elevators.zonegroup-ks.com/",
+      sq: "Ashensorë", en: "Elevators" },
+
+    { id: "it-telecom", cat: "teknologji", color: "#4F78E8",
+      name: "Zone Group IT & Telecom", short: "IT & Telecom",
+      url: "https://it-telecom.zonegroup-ks.com/",
+      sq: "Rrjete dhe telekomunikim", en: "Networks and telecommunications" },
+    { id: "smart", cat: "teknologji", color: "#876CFF",
+      name: "Zone Group Smart & Automation", short: "Smart & Automation",
+      url: "https://smart.zonegroup-ks.com/",
+      sq: "Automatizim dhe BMS", en: "Automation and BMS" },
+    { id: "software", cat: "teknologji", color: "#B7F34A",
+      name: "Zone Group Software & Development", short: "Software & Development",
+      url: "https://software-development.zonegroup-ks.com/",
+      sq: "Software dhe integrime", en: "Software and integrations" },
+
+    { id: "security", cat: "siguri", color: "#2FB0D4",
+      name: "Zone Group Security", short: "Security",
+      url: "https://zonesecurity.zonegroup-ks.com/",
+      sq: "Siguri teknike", en: "Security systems" },
+    { id: "fire", cat: "siguri", color: "#E55353",
+      name: "Zone Group Fire & Safety", short: "Fire & Safety",
+      url: "https://fire-safety.zonegroup-ks.com/",
+      sq: "Mbrojtje nga zjarri", en: "Fire protection" },
+    { id: "facility", cat: "siguri", color: "#7FA46D",
+      name: "Zone Group Facility Management", short: "Facility Management",
+      url: "https://facility-management.zonegroup-ks.com/",
+      sq: "Mirëmbajtje dhe operim", en: "Maintenance and operations" },
+
+    { id: "investments", cat: "investime", color: "#43856E",
+      name: "Zone Group Investments & Consulting", short: "Investments & Consulting",
+      url: "https://investments-consulting.zonegroup-ks.com/",
+      sq: "Investime dhe këshillim", en: "Investment and consulting" },
+    { id: "trading", cat: "investime", color: "#5E80BC",
+      name: "Zone Group Trading & Distribution", short: "Trading & Distribution",
+      url: "https://trading-distribution.zonegroup-ks.com/",
+      sq: "Tregti dhe furnizim", en: "Trading and supply" },
+    { id: "realestate", cat: "investime", color: "#F6C56B",
+      name: "Zone Group Real Estate", short: "Real Estate",
+      url: "https://realestate.zonegroup-ks.com/",
+      sq: "Patundshmëri", en: "Real estate" }
+  ];
+
+  var TEXT = {
+    sq: {
+      bar: "ZONE GROUP — navigimi i grupit",
+      home: "Faqja kryesore e ZONE GROUP",
+      companies: "Kompanitë e grupit",
+      companiesShort: "Kompanitë",
+      openList: "Shfaq kompanitë e ZONE GROUP",
+      menu: "Kompanitë e ZONE GROUP",
+      count: "14 kompani · 4 fusha",
+      here: "Jeni këtu",
+      main: "Faqja kryesore e grupit",
+      close: "Mbyll listën",
+      part: "Pjesë e ZONE GROUP",
+      line: "14 kompani të specializuara që punojnë si një sistem i koordinuar.",
+      language: "Gjuha",
+      band: "Kompanitë e ZONE GROUP"
+    },
+    en: {
+      bar: "ZONE GROUP — group navigation",
+      home: "ZONE GROUP main website",
+      companies: "Group companies",
+      companiesShort: "Companies",
+      openList: "Show ZONE GROUP companies",
+      menu: "ZONE GROUP companies",
+      count: "14 companies · 4 fields",
+      here: "You are here",
+      main: "Group main website",
+      close: "Close the list",
+      part: "Part of ZONE GROUP",
+      line: "14 specialized companies working as one coordinated system.",
+      language: "Language",
+      band: "ZONE GROUP companies"
+    }
+  }[LANG];
+
+  /* ---------------------------------------------------------------
+     Helpers
+     --------------------------------------------------------------- */
+  var script = d.currentScript;
+  var CURRENT = (script && script.getAttribute("data-company")) || "";
+  var FOOTER = !(script && script.getAttribute("data-footer") === "off");
+  /* data-fixed: CSS selector of a site header that is position:fixed at
+     the very top (e.g. data-fixed=".nav"). It then starts just under the
+     group bar and slides up to the top as the bar scrolls out of view. */
+  var FIXED = (script && script.getAttribute("data-fixed")) || "";
+
+  if (!CURRENT) {
+    for (var c = 0; c < COMPANIES.length; c++) {
+      if (COMPANIES[c].url.indexOf("//" + w.location.hostname + "/") > -1) CURRENT = COMPANIES[c].id;
+    }
+  }
+
+  function link(url) {
+    return I18N && I18N.link ? I18N.link(url, LANG) : url;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+  function el(tag, cls, html) {
+    var n = d.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function inCat(id) {
+    return COMPANIES.filter(function (co) { return co.cat === id; });
+  }
+  function byId(id) {
+    for (var i = 0; i < COMPANIES.length; i++) if (COMPANIES[i].id === id) return COMPANIES[i];
+    return null;
+  }
+
+  var GLYPH =
+    '<svg class="zg-glyph" viewBox="0 0 22 22" aria-hidden="true" focusable="false" fill="none">' +
+      '<rect x=".7" y=".7" width="20.6" height="20.6" stroke="currentColor" stroke-width="1.1"/>' +
+      '<path d="M5.6 5.6h10.8L5.6 16.4h10.8" stroke="currentColor" stroke-width="1.1"/>' +
+    "</svg>";
+  var CHEV = '<svg class="zg-chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.6 5 6.6 8 3.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  var BACK = '<svg class="zg-back" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M6.4 2 3.4 5l3 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  var ARROW = '<span class="zg-arrow" aria-hidden="true">→</span>';
+
+  function switcher(cls) {
+    return I18N && I18N.switcher ? I18N.switcher({ className: cls }) : el("span");
+  }
+
+  /* ---------------------------------------------------------------
+     The company list (used by the bar panel and the footer band)
+     --------------------------------------------------------------- */
+  function companyItem(co, rich) {
+    var here = co.id === CURRENT;
+    var a = el("a", rich ? "zg-co" : "zg-fco");
+    a.href = link(co.url);
+    a.style.setProperty("--zg-co", co.color);
+    a.setAttribute("title", co.name);
+    if (here) {
+      a.setAttribute("aria-current", "page");
+      a.className += " is-here";
+    }
+    a.innerHTML = rich
+      ? '<i class="zg-co__dot" aria-hidden="true"></i>' +
+        '<span class="zg-co__txt"><span class="zg-co__nm">' + esc(co.short) + "</span>" +
+        '<span class="zg-co__fd">' + esc(co[LANG]) + "</span></span>" +
+        (here ? '<span class="zg-co__here">' + esc(TEXT.here) + "</span>" : "")
+      : '<i aria-hidden="true"></i><span>' + esc(co.short) + "</span>" +
+        (here ? '<span class="zg-vh"> — ' + esc(TEXT.here) + "</span>" : "");
+    return a;
+  }
+
+  function columns(rich) {
+    var wrap = el("div", rich ? "zg-menu__grid" : "zg-foot__cols");
+    CATEGORIES.forEach(function (cat) {
+      var list = inCat(cat.id);
+      var col = el("div", rich ? "zg-menu__cat" : "zg-foot__cat");
+      var hid = "zg-" + (rich ? "m" : "f") + "-" + cat.id;
+      var head = el("p", rich ? "zg-menu__ct" : "zg-foot__ct",
+        esc(cat[LANG]) + (rich ? ' <span aria-hidden="true">' + list.length + "</span>" : ""));
+      head.id = hid;
+      col.appendChild(head);
+      var ul = el("ul");
+      ul.setAttribute("aria-labelledby", hid);
+      list.forEach(function (co) {
+        var li = el("li");
+        li.appendChild(companyItem(co, rich));
+        ul.appendChild(li);
+      });
+      col.appendChild(ul);
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  /* ---------------------------------------------------------------
+     Group bar
+     --------------------------------------------------------------- */
+  var bar, btn, menu, scrim, open = false;
+  var mq = w.matchMedia ? w.matchMedia("(max-width: 720px)") : null;
+
+  function buildBar() {
+    var me = byId(CURRENT);
+    bar = el("nav", "zgbar");
+    bar.setAttribute("aria-label", TEXT.bar);
+    bar.setAttribute("data-zg-skip", "");
+    if (me) bar.style.setProperty("--zg-accent", me.color);
+
+    var inner = el("div", "zgbar__in");
+
+    var home = el("a", "zgbar__home",
+      BACK + GLYPH + '<span class="zgbar__nm"><b>ZONE</b> GROUP</span>');
+    home.href = link(MAIN);
+    home.setAttribute("aria-label", TEXT.home);
+    home.title = TEXT.home;
+    inner.appendChild(home);
+
+    /* "ZONE GROUP / Company" — where the visitor is */
+    if (me) {
+      var sep = el("span", "zgbar__sep");
+      sep.setAttribute("aria-hidden", "true");
+      inner.appendChild(sep);
+      var cur = el("span", "zgbar__cur",
+        '<i aria-hidden="true"></i><span>' + esc(me.short) + "</span>");
+      inner.appendChild(cur);
+    }
+
+    inner.appendChild(el("span", "zgbar__fill"));
+
+    btn = el("button", "zgbar__btn",
+      '<span class="zgbar__lg">' + esc(TEXT.companies) + "</span>" +
+      '<span class="zgbar__sm">' + esc(TEXT.companiesShort) + "</span>" +
+      '<span class="zgbar__n" aria-hidden="true">' + COMPANIES.length + "</span>" + CHEV);
+    btn.type = "button";
+    btn.id = "zgbar-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "zg-menu");
+    btn.title = TEXT.openList;
+    inner.appendChild(btn);
+
+    inner.appendChild(switcher("zg-lang--bar"));
+    bar.appendChild(inner);
+
+    /* the panel */
+    menu = el("div", "zg-menu");
+    menu.id = "zg-menu";
+    menu.hidden = true;
+    menu.setAttribute("role", "region");
+    menu.setAttribute("aria-label", TEXT.menu);
+
+    var mIn = el("div", "zg-menu__in");
+    var head = el("div", "zg-menu__head");
+    head.appendChild(el("p", "zg-menu__title",
+      GLYPH + '<span><b>ZONE</b> GROUP</span><em>' + esc(TEXT.count) + "</em>"));
+    var main = el("a", "zg-menu__main", esc(TEXT.main) + " " + ARROW);
+    main.href = link(MAIN);
+    head.appendChild(main);
+    var x = el("button", "zg-menu__x",
+      '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>');
+    x.type = "button";
+    x.setAttribute("aria-label", TEXT.close);
+    x.addEventListener("click", function () { closeMenu(true); });
+    head.appendChild(x);
+    mIn.appendChild(head);
+    mIn.appendChild(columns(true));
+    menu.appendChild(mIn);
+    bar.appendChild(menu);
+
+    scrim = el("div", "zg-scrim");
+    scrim.setAttribute("aria-hidden", "true");
+    scrim.addEventListener("click", function () { closeMenu(false); });
+
+    btn.addEventListener("click", function () { open ? closeMenu(false) : openMenu(); });
+
+    /* keyboard: arrows move through the companies, Esc closes */
+    bar.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && open) { e.preventDefault(); closeMenu(true); return; }
+      if (!open) {
+        if (e.target === btn && (e.key === "ArrowDown")) { e.preventDefault(); openMenu(); focusItem(0); }
+        return;
+      }
+      var items = Array.prototype.slice.call(menu.querySelectorAll("a.zg-co"));
+      var i = items.indexOf(d.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        if (e.target === btn || i > -1) { e.preventDefault(); focusItem(i + 1); }
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        if (i > -1) { e.preventDefault(); focusItem(i - 1); }
+      } else if (e.key === "Home" && i > -1) { e.preventDefault(); focusItem(0); }
+      else if (e.key === "End" && i > -1) { e.preventDefault(); focusItem(items.length - 1); }
+    });
+
+    /* leaving the bar with Tab closes the panel */
+    bar.addEventListener("focusout", function (e) {
+      if (open && e.relatedTarget && !bar.contains(e.relatedTarget)) closeMenu(false);
+    });
+    d.addEventListener("click", function (e) {
+      if (open && !bar.contains(e.target)) closeMenu(false);
+    });
+    w.addEventListener("scroll", function () {
+      if (open && !isSheet() && bar.getBoundingClientRect().bottom < 0) closeMenu(false);
+    }, { passive: true });
+  }
+
+  function focusItem(i) {
+    var items = menu.querySelectorAll("a.zg-co");
+    if (!items.length) return;
+    i = (i + items.length) % items.length;
+    items[i].focus();
+  }
+  function isSheet() { return !!(mq && mq.matches); }
+
+  function openMenu() {
+    if (open) return;
+    open = true;
+    menu.hidden = false;
+    d.body.appendChild(scrim);
+    /* next frame, so the transition runs */
+    requestAnimationFrame(function () {
+      bar.classList.add("is-open");
+      scrim.classList.add("is-on");
+    });
+    btn.setAttribute("aria-expanded", "true");
+    if (isSheet()) d.documentElement.classList.add("zg-locked");
+  }
+  function closeMenu(refocus) {
+    if (!open) return;
+    open = false;
+    bar.classList.remove("is-open");
+    scrim.classList.remove("is-on");
+    btn.setAttribute("aria-expanded", "false");
+    d.documentElement.classList.remove("zg-locked");
+    setTimeout(function () {
+      if (!open) {
+        menu.hidden = true;
+        if (scrim.parentNode) scrim.parentNode.removeChild(scrim);
+      }
+    }, 220);
+    if (refocus) btn.focus();
+  }
+
+  /* ---------------------------------------------------------------
+     Footer band
+     --------------------------------------------------------------- */
+  function buildBand() {
+    var me = byId(CURRENT);
+    var band = el("aside", "zg-foot");
+    band.setAttribute("aria-label", TEXT.band);
+    band.setAttribute("data-zg-skip", "");
+    if (me) band.style.setProperty("--zg-accent", me.color);
+
+    var inner = el("div", "zg-foot__in");
+    var brand = el("div", "zg-foot__brand");
+    var home = el("a", "zg-foot__home", GLYPH + '<span><b>ZONE</b> GROUP</span>');
+    home.href = link(MAIN);
+    home.setAttribute("aria-label", TEXT.home);
+    brand.appendChild(home);
+    brand.appendChild(el("p", "zg-foot__part", esc(TEXT.part)));
+    brand.appendChild(el("p", "zg-foot__line", esc(TEXT.line)));
+    var main = el("a", "zg-foot__main", esc(TEXT.main) + " " + ARROW);
+    main.href = link(MAIN);
+    brand.appendChild(main);
+    inner.appendChild(brand);
+
+    inner.appendChild(columns(false));
+
+    var base = el("div", "zg-foot__base");
+    base.appendChild(el("span", "zg-foot__count", esc(TEXT.count)));
+    var lang = el("div", "zg-foot__lang");
+    lang.appendChild(el("span", "zg-foot__ll", esc(TEXT.language)));
+    lang.appendChild(switcher("zg-lang--foot"));
+    base.appendChild(lang);
+    inner.appendChild(base);
+
+    band.appendChild(inner);
+
+    /* after the site's own footer, so its layout is untouched */
+    var foots = d.querySelectorAll("body > footer, body > .footer");
+    var last = foots.length ? foots[foots.length - 1] : null;
+    if (last && last.parentNode) last.parentNode.insertBefore(band, last.nextSibling);
+    else d.body.appendChild(band);
+  }
+
+  /* ---------------------------------------------------------------
+     Mount
+     --------------------------------------------------------------- */
+  function mount() {
+    if (d.querySelector(".zgbar")) return;
+    buildBar();
+    /* the bar goes first, after a "skip to content" link if the
+       site has one, so that link stays the first thing Tab reaches */
+    var first = d.body.firstElementChild;
+    var skip = first && first.nodeName === "A" && /skip/i.test(first.className) ? first : null;
+    d.body.insertBefore(bar, skip ? skip.nextSibling : d.body.firstChild);
+    if (FOOTER) buildBand();
+    d.documentElement.classList.add("zg-has-bar");
+    if (FIXED) {
+      keepClear();
+      w.addEventListener("scroll", keepClear, { passive: true });
+      w.addEventListener("resize", keepClear);
+    }
+  }
+
+  function keepClear() {
+    var els = d.querySelectorAll(FIXED);
+    var top = Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + "px";
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].style.top !== top) els[i].style.top = top;
+    }
+  }
+
+  if (d.body) mount();
+  else d.addEventListener("DOMContentLoaded", mount);
+
+  w.ZGNav = {
+    companies: COMPANIES,
+    categories: CATEGORIES,
+    main: MAIN,
+    current: CURRENT,
+    open: function () { openMenu(); },
+    close: function () { closeMenu(false); }
+  };
+})(window, document);
 
 </script>
 </body>

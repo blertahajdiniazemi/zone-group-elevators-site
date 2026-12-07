@@ -7,6 +7,9 @@
    ===================================================================== */
 (function () {
   "use strict";
+  /* ZONE GROUP i18n: Albanian text -> visitor's language (zg/zg-i18n.js) */
+  var zgT = (window.ZGI18N && window.ZGI18N.t) || function (s) { return s; };
+
 
   var Z = window.ZONE || {};
   var T = Z.TEXT || {};
@@ -120,7 +123,7 @@
 
       landingHTML += '<li class="shaft__landing" data-section="' + esc(item.id) + '">' +
         '<button class="shaft__tick" type="button" data-target="' + esc(item.id) + '" ' +
-        'aria-label="' + esc("Kalo te " + item.label) + '"></button></li>';
+        'aria-label="' + esc(zgT("Kalo te ") + item.label) + '"></button></li>';
     }
 
     if (main) main.innerHTML = mainHTML;
@@ -563,12 +566,12 @@
     if (!list) return;
 
     var items = [
-      { label: "Telefoni", value: DISPLAY_PHONE, href: "tel:" + CALL_PHONE,
-        note: "Përgjigjemi gjatë orarit të punës" },
-      { label: "Email", value: Z.EMAIL, href: "mailto:" + Z.EMAIL,
-        note: "Për oferta dhe dokumentacion teknik" },
-      { label: "Mbulimi", value: Z.COVERAGE, note: "Bazuar në " + (Z.BASE_CITY || "") },
-      { label: "Orari", value: Z.HOURS, note: "Ndërhyrjet planifikohen paraprakisht" }
+      { label: zgT("Telefoni"), value: DISPLAY_PHONE, href: "tel:" + CALL_PHONE,
+        note: zgT("Përgjigjemi gjatë orarit të punës") },
+      { label: zgT("Email"), value: Z.EMAIL, href: "mailto:" + Z.EMAIL,
+        note: zgT("Për oferta dhe dokumentacion teknik") },
+      { label: zgT("Mbulimi"), value: Z.COVERAGE, note: zgT("Bazuar në ") + (Z.BASE_CITY || "") },
+      { label: zgT("Orari"), value: Z.HOURS, note: zgT("Ndërhyrjet planifikohen paraprakisht") }
     ];
 
     var out = "";
@@ -693,14 +696,14 @@
 
   function composeRequest(v) {
     var lines = [
-      "Emri dhe mbiemri: " + v.name,
-      "Telefoni: " + v.phone
+      zgT("Emri dhe mbiemri: ") + v.name,
+      zgT("Telefoni: ") + v.phone
     ];
-    if (v.email) lines.push("Email: " + v.email);
-    lines.push("Lloji i objektit: " + v.object);
-    lines.push("Shërbimi: " + v.service);
-    if (v.floors) lines.push("Numri i kateve: " + v.floors);
-    lines.push("", "Kërkesa:", v.message);
+    if (v.email) lines.push(zgT("Email: ") + v.email);
+    lines.push(zgT("Lloji i objektit: ") + v.object);
+    lines.push(zgT("Shërbimi: ") + v.service);
+    if (v.floors) lines.push(zgT("Numri i kateve: ") + v.floors);
+    lines.push("", zgT("Kërkesa:"), v.message);
     return lines.join("\n");
   }
 
@@ -734,7 +737,7 @@
       }
 
       var body = composeRequest(values);
-      var subject = (Z.OFFER || {}).mailSubject || "Kërkesë për ofertë";
+      var subject = (Z.OFFER || {}).mailSubject || zgT("Kërkesë për ofertë");
 
       var mail = el("sentEmail");
       if (mail) {

@@ -15,6 +15,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="zg/zg.css">
+<link rel="alternate" hreflang="sq" href="https://elevators.zonegroup-ks.com/">
+<link rel="alternate" hreflang="en" href="https://elevators.zonegroup-ks.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://elevators.zonegroup-ks.com/">
+<!-- ZONE GROUP: language (SQ default / EN) — see zg/zg-i18n.js and i18n/en.js -->
+<script src="zg/zg-i18n.js"></script>
+<script src="i18n/en.js"></script>
 </head>
 <body>
 
@@ -367,7 +374,9 @@
 </div>
 
 <script src="content.js"></script>
+<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE);</script>
 <script src="script.js"></script>
 <script src="motion.js"></script>
+<script src="zg/zg-nav.js" data-company="elevators"></script>
 </body>
 </html>

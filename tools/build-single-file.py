@@ -64,6 +64,38 @@ def main():
             "<script>\n" + code + "\n</script>",
         )
 
+    # ZONE GROUP language (SQ / EN) and group navigation layer: zg/ and
+    # i18n/ are folded in as well, so the one-file version keeps the
+    # language switch and the company menu. English illustrations listed
+    # in i18n/en.js are inlined the same way as the originals above.
+    def safe(code):
+        # "</script>" inside a comment or string would end the inline block.
+        return code.replace("</script>", "<\\/script>")
+
+    en_dict = read(os.path.join("i18n", "en.js"))
+    for folder in ("images", os.path.join("images", "en")):
+        full = os.path.join(ROOT, folder)
+        if not os.path.isdir(full):
+            continue
+        for name in sorted(os.listdir(full)):
+            if name.endswith(".svg"):
+                ref = folder.replace(os.sep, "/") + "/" + name
+                en_dict = en_dict.replace('"' + ref + '"', '"' + data_uri(os.path.join(full, name)) + '"')
+    html = html.replace(
+        '<link rel="stylesheet" href="zg/zg.css">',
+        "<style>\n" + read(os.path.join("zg", "zg.css")) + "\n</style>",
+    )
+    for src, code in (("zg/zg-i18n.js", read(os.path.join("zg", "zg-i18n.js"))), ("i18n/en.js", en_dict)):
+        html = html.replace(
+            '<script src="%s"></script>' % src,
+            "<script>\n" + safe(code) + "\n</script>",
+        )
+    html = re.sub(
+        r'<script src="zg/zg-nav\.js"([^>]*)></script>',
+        lambda m: "<script" + m.group(1) + ">\n" + safe(read(os.path.join("zg", "zg-nav.js"))) + "\n</script>",
+        html,
+    )
+
     # A stray </script> inside a JS string would close the block early.
     assert "</script>" not in content.replace("<script>", ""), "escape needed"
 
@@ -76,7 +108,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(html)
 
-    left = re.findall(r'src="(?!data:)[^"]+\.js"|href="style\.css"', html)
+    markup = re.sub(r"(<script[^>]*>).*?(</script>)", r"\1\2", html, flags=re.S)
+    left = re.findall(r'src="(?!data:)[^"]+\.js"|href="(?:zg/)?[a-z-]+\.css"', markup)
     print("wrote %s (%.0f kB), %d images inlined" % (
         os.path.basename(OUT), len(html.encode("utf-8")) / 1024, swapped))
     print("unresolved local references:", left or "none")
