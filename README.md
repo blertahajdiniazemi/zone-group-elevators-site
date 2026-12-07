@@ -198,3 +198,14 @@ Albanian stays the default; English is built in and needs no setup, service or b
 - **Form messages** (the email or WhatsApp text the form prepares) are written in the visitor's language.
 - **`zone-group-elevators.html`** (the single-file version) was rebuilt with `tools/build-single-file.py`, which now also inlines `zg/` and `i18n/en.js`. Re-run it after editing the site, as before.
 - **`zg/`** holds the shared Zone Group files (`zg-i18n.js` language engine, `zg-nav.js` group bar and company panel, `zg.css`). They are identical in all 15 repositories; if you ever change them, copy the same files to every repository.
+
+## License
+
+Copyright © 2026 Zone Group. All rights reserved.
+
+This is not open-source software. The code, text, images and design in
+this repository and on the website built from it may not be copied,
+modified, redistributed or reused, in whole or in part, without written
+permission from Zone Group. See [`LICENSE`](LICENSE) for the full terms.
+
+To request permission, write to info@zonegroup-ks.com.
