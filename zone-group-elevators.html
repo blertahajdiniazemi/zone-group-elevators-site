@@ -1752,8 +1752,10 @@ img { display: block; max-width: 100%; }
 
 .field-wrap select option { background: var(--surface); color: var(--text); }
 
+/* Form hints: muted but readable (5:1 on the field), same treatment
+   on every Zone Group form. */
 .field-wrap input::placeholder,
-.field-wrap textarea::placeholder { color: rgba(242, 245, 247, 0.36); }
+.field-wrap textarea::placeholder { color: #81858A; opacity: 1; }
 
 .field-wrap input:focus,
 .field-wrap select:focus,
@@ -2707,7 +2709,7 @@ html.zg-locked { overflow: hidden; }
 <!-- ZONE GROUP: language (SQ default / EN) — see zg/zg-i18n.js and i18n/en.js -->
 <script>
 /*! ==================================================================
-   ZONE GROUP · zg-i18n.js — shared language engine (SQ / EN)  v1.0
+   ZONE GROUP · zg-i18n.js — shared language engine (SQ / EN)  v1.1
    ------------------------------------------------------------------
    This file is IDENTICAL in every ZONE GROUP repository. Do not edit
    it for one site only; the wording of each site lives in that site's
@@ -2738,6 +2740,11 @@ html.zg-locked { overflow: hidden; }
      set(lang)            switch language (persists, reloads)
      link(url, lang)      add ?lang= to a Zone Group URL
      switcher(opts)       build an SQ / EN switch element
+
+   v1.1 · A dictionary may list "attributes": English that applies only
+   inside one attribute. A form hint can repeat its label's Albanian
+   words yet need other English: the label "Emri dhe mbiemri" reads
+   "Full name", its placeholder reads "First and last name".
    ================================================================== */
 (function (w, d) {
   "use strict";
@@ -2841,6 +2848,7 @@ html.zg-locked { overflow: hidden; }
   var nBLK = 0;
   var PAT = [];                    /* [RegExp, replacement] */
   var AST = Object.create(null);   /* image swaps           */
+  var ATR = Object.create(null);   /* exact text, per attribute name */
 
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -2848,9 +2856,15 @@ html.zg-locked { overflow: hidden; }
   function add(pack) {
     if (!pack) return;
     var k, s = pack.strings || {}, b = pack.html || {}, a = pack.assets || {};
+    var at = pack.attributes || {};
     for (k in s) if (own(s, k)) STR[norm(k)] = s[k];
     for (k in b) if (own(b, k)) { BLK[norm(k)] = b[k]; nBLK++; }
     for (k in a) if (own(a, k)) AST[k] = a[k];
+    for (var an in at) {
+      if (!own(at, an) || !at[an]) continue;
+      var m = ATR[an] || (ATR[an] = Object.create(null));
+      for (k in at[an]) if (own(at[an], k)) m[norm(k)] = at[an][k];
+    }
     var p = pack.patterns || [];
     for (var i = 0; i < p.length; i++) {
       PAT.push([p[i][0] instanceof RegExp ? p[i][0] : new RegExp(p[i][0]), p[i][1]]);
@@ -2976,8 +2990,20 @@ html.zg-locked { overflow: hidden; }
     }
     var v = el.getAttribute(name);
     if (!v) return;
-    var r = lookup(v);
+    var r = lookupAttr(name, v);
+    if (r == null) r = lookup(v);
     if (r != null) el.setAttribute(name, r);
+  }
+
+  /* English listed for this attribute only (pack.attributes) wins over
+     the general dictionary. Exact text only; spaces around it are kept. */
+  function lookupAttr(name, s) {
+    var m = ATR[name];
+    if (!m) return null;
+    var x = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+    var v = m[norm(x[2])];
+    if (v == null || v === x[2]) return null;
+    return x[1] + v + x[3];
   }
 
   function doAttrs(el) {
@@ -3502,10 +3528,7 @@ window.ZGI18N && ZGI18N.add({
     "Instalim i ri": "New installation",
     "Servis ose riparim": "Service or repair",
     "Emri dhe mbiemri *": "Full name *",
-    "EMRI MBIEMRI": "FULL NAME",
     "Telefoni *": "Phone *",
-    "p.sh. 049 123 456": "e.g. 049 123 456",
-    "emri@shembull.com": "name@example.com",
     "Lloji i objektit *": "Building type *",
     "Zgjidhni llojin e objektit": "Select the building type",
     "Shërbimi *": "Service *",
@@ -3533,6 +3556,15 @@ window.ZGI18N && ZGI18N.add({
     "Numri i kateve:": "Number of floors:",
     "Kërkesa:": "Request:",
     "Kërkesë për ofertë": "Quote request"
+  },
+  /* Form hints. A hint can share its label's Albanian words yet need
+     other English (label "Full name", hint "First and last name"),
+     so the hints are listed here for the placeholder only. */
+  attributes: {
+    placeholder: {
+      "Emri dhe mbiemri": "First and last name",
+      "emri@kompania.com": "name@company.com"
+    }
   }
 });
 
@@ -4236,9 +4268,9 @@ const OFFER = {
     "Instalim i ri", "Modernizim", "Mirëmbajtje", "Servis ose riparim", "Konsultim teknik"
   ],
   fields: {
-    name:    { label: "Emri dhe mbiemri *", placeholder: "EMRI MBIEMRI" },
-    phone:   { label: "Telefoni *",         placeholder: "p.sh. 049 123 456" },
-    email:   { label: "Email",              placeholder: "emri@shembull.com" },
+    name:    { label: "Emri dhe mbiemri *", placeholder: "Emri dhe mbiemri" },
+    phone:   { label: "Telefoni *",         placeholder: "+383 4X XXX XXX" },
+    email:   { label: "Email",              placeholder: "emri@kompania.com" },
     object:  { label: "Lloji i objektit *", placeholder: "Zgjidhni llojin e objektit" },
     service: { label: "Shërbimi *",         placeholder: "Zgjidhni shërbimin" },
     floors:  { label: "Numri i kateve",     placeholder: "p.sh. 6" },
@@ -4262,7 +4294,9 @@ window.ZONE = {
 };
 
 </script>
-<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE);</script>
+<!-- Form hints ("placeholder") are left in Albanian here and translated
+     on the page, where the placeholder dictionary applies. -->
+<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE, { skip: ["placeholder"] });</script>
 <script>
 /* =====================================================================
    ZONE GROUP ELEVATORS — page builder

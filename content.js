@@ -345,9 +345,9 @@ const OFFER = {
     "Instalim i ri", "Modernizim", "Mirëmbajtje", "Servis ose riparim", "Konsultim teknik"
   ],
   fields: {
-    name:    { label: "Emri dhe mbiemri *", placeholder: "EMRI MBIEMRI" },
-    phone:   { label: "Telefoni *",         placeholder: "p.sh. 049 123 456" },
-    email:   { label: "Email",              placeholder: "emri@shembull.com" },
+    name:    { label: "Emri dhe mbiemri *", placeholder: "Emri dhe mbiemri" },
+    phone:   { label: "Telefoni *",         placeholder: "+383 4X XXX XXX" },
+    email:   { label: "Email",              placeholder: "emri@kompania.com" },
     object:  { label: "Lloji i objektit *", placeholder: "Zgjidhni llojin e objektit" },
     service: { label: "Shërbimi *",         placeholder: "Zgjidhni shërbimin" },
     floors:  { label: "Numri i kateve",     placeholder: "p.sh. 6" },
